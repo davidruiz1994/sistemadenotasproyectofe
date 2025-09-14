@@ -1,0 +1,3737 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+
+  <base target="_top">
+  <base target="_top">
+  <style>
+    /* Imagen central */
+    #imagenCentral img {
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+    }
+
+    /* Contenedores fluidos */
+    form,
+    select,
+    input,
+    button,
+    textarea {
+      max-width: 100%;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 16px;
+    }
+
+    /* Grupos de botones */
+    #grupoBotonesNotas,
+    #grupoAccionNotas {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 12px;
+    }
+
+    #grupoBotonesNotas button,
+    #grupoAccionNotas button {
+      flex: 1;
+      min-width: 120px;
+      padding: 10px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+      border: none;
+    }
+
+    /* Responsive para pantallas pequeñas */
+    @media screen and (max-width:480px) {
+      #imagenCentral p {
+        font-size: 14px;
+      }
+
+      #formNotas,
+      #formAcceso {
+        padding: 10px;
+      }
+
+      button {
+        font-size: 13px;
+      }
+    }
+
+    body {
+      font-family: 'Times New Roman', serif;
+      background: #f1f6fb;
+      padding: 40px;
+      max-width: 500px;
+      font-size: 20px;
+      margin: auto;
+    }
+
+    label {
+      font-weight: bold;
+      margin-top: 12px;
+      display: block;
+    }
+
+    select,
+    input,
+    button {
+      font-family: 'Times New Roman', serif;
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      margin-top: 5px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background-color: #005baa;
+      color: white;
+      font-weight: bold;
+      margin-top: 20px;
+      cursor: pointer;
+    }
+
+    #mensajeNotas {
+      display: none;
+      margin-top: 15px;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+    }
+  </style>
+  <style>
+    #grupoBotonesNotas button {
+      flex: 1;
+      min-width: 100px;
+      background-color: #005baa;
+      color: white;
+      padding: 10px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+      border: 2px solid black;
+    }
+
+
+    #grupoBotonesNotas button:hover {
+      background-color: #004080;
+    }
+
+    #grupoAccionNotas button {
+      flex: 1;
+      min-width: 120px;
+      background-color: #28a745;
+      color: black;
+      border: 2px solid black;
+      padding: 10px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    #grupoAccionNotas button:hover {
+      background-color: #218838;
+    }
+
+    #grupoAccionNotas button:last-child {
+      background-color: #6c757d;
+    }
+
+    #grupoAccionNotas button:last-child:hover {
+      background-color: #5a6268;
+    }
+  </style>
+  <style>
+    body {
+  background-image: url('https://imgur.com/TgOTrk2.png');
+  background-repeat: no-repeat;
+  background-position: top center; /* ← cambio clave */
+  background-attachment: fixed;
+  background-size: 850px;
+  opacity: 1.95; /* ← este valor no tiene efecto, ya que debe estar entre 0 y 1 */
+}
+
+    @media screen and (max-width:480px) {
+      body {
+        background-size: 250px;
+      }
+    }
+  </style>
+  <style>
+  .inputNota {
+  width: 800%;
+  max-width: 220px;
+  padding: 8px;
+  font-size: 16px;
+  border: 2px solid #005baa;
+  border-radius: 6px;
+  background-color: #f5faff;
+  box-shadow: 1px 1px 3px rgba(0,0,0,0.05);
+}
+.labelInstitucional {
+  margin-top: 14px;
+  display: block;
+  font-weight: bold;
+  color: #003b73;
+}
+#cronogramaCuadro {
+  background: #f9fafb;
+  padding: 1.4rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+  max-width: 960px;
+  margin: auto;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+#cronogramaCuadro h2 {
+  text-align: center;
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+  color: #1f2937;
+}
+
+.tabla-cronogramas {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.tabla-cronogramas th,
+.tabla-cronogramas td {
+  font-size: 13px;
+  background: #fff;
+  padding: 0.6rem 0.7rem;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+}
+
+.tabla-cronogramas thead th {
+  background: #e0f2fe;
+  color: #075985;
+  font-weight: 600;
+}
+
+.tabla-cronogramas td[title] {
+  cursor: help;
+}
+
+#cerrarCronograma {
+  margin-top: 1rem;
+  padding: 0.6rem 1rem;
+  background: #93c5fd;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  color: #fff;
+  cursor: pointer;
+}
+#cerrarCronograma:hover {
+  background: #60a5fa;
+}
+
+@media (max-width: 600px) {
+  .tabla-cronogramas th,
+  .tabla-cronogramas td {
+    font-size: 0.85rem;
+    max-width: 120px;
+  }
+}
+.fecha-culminada {
+  background-color: #ffdddd;
+  color: #a00;
+  font-weight: bold;
+}
+
+</style>
+<style>
+  #seccionAdmin {
+    display: none;
+    margin-top: 30px;
+    text-align: center;
+  }
+
+  /* Contenedor específico para el selector */
+  #bloqueSelector {
+    text-align: left;
+    display: inline-block;
+    margin-bottom: 10px;
+    margin-top: 10px; /* Reducido para acercarlo a los títulos */
+
+  }
+
+  #bloqueSelector label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 18px;
+  }
+
+  #bloqueSelector select {
+    padding: 6px 10px;
+    font-size: 14px;
+  }
+  
+  #bloqueBotones {
+    margin-top: 16px;
+    display: flex;
+    gap: 12px;
+    justify-content: flex-start;
+  }
+ #bloqueBotones button {
+    padding: 6px 12px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  #seccionAdmin h4 {
+    margin: 0px 0;
+    font-weight: bold;
+  }
+
+  #seccionAdmin button {
+    margin: 0px 0;
+    padding: 6px 12px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  #tablaResumenPorSede {
+    margin-top: 20px;
+  }
+
+  #seccionAdmin > div {
+    margin-top: 0px;
+  } 
+  .btnAdmin {
+  display: none;
+  margin: 1px 0;
+  padding: 4px 8px;
+  vertical-align: middle;
+  font-weight: bold;
+}
+#registro-participantes {
+  max-width: 600px;
+  margin: auto;
+  padding: 20px;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+}
+
+#registro-participantes h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.campo {
+  margin-bottom: 15px;
+}
+
+.campo label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.campo input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+}
+
+button[type="submit"] {
+  width: 100%;
+  padding: 10px;
+  background-color: #005baa;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+}
+</style>
+
+</head>
+
+<body onload="cargarCohortes()">
+
+<div id="pantallaBienvenida" style="
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  height: 100vh;
+  
+  background-size: cover;
+  background-position: top center;
+  position: relative;
+  font-family: 'Segoe UI', sans-serif;
+  color: #f0f0f0;
+  text-align: center;
+  padding-top: 60px;
+">
+  
+  <!-- 🔹 Capa azul claro transparente protegida -->
+  <div id="capaFondoAzul" style="
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(224, 240, 255, 0.7);
+    z-index: 0;
+    pointer-events: none; /* ← evita bloqueo visual */
+  "></div>
+ <button id="botonProyectoFE" onclick="mostrarProyectoFE()" class="boton-acceso bienvenido-latido"
+  style="background-color: #6A1B9A;padding: 6px 6x; margin-bottom: -20px;"
+  onmouseover="this.style.backgroundColor='#4A148C'"
+  onmouseout="this.style.backgroundColor='#6A1B9A'">
+  📘 PROYECTO F.E<br> Información Institucional
+</button>
+  <style>
+    @keyframes latido {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    .bienvenido-latido {
+      animation: latido 1.8s infinite ease-in-out;
+    }
+    .boton-acceso {
+    
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 8px;
+      color: #FFFFFF;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      transition: background-color 0.3s ease;
+      width: 200px;
+      text-align: center;
+       margin-right: 18px;
+       
+        
+    }
+  </style>
+
+  <!-- 🔹 Contenido institucional -->
+  <div style="z-index: 1; max-width: 800px; padding: 20px;">
+    <h1 style="
+  font-size: 1.65em;
+  font-weight: 700;
+  margin-bottom: 8px;
+  line-height: 1.4;
+  background-color: rgba(255, 255, 255, 0.15);
+  padding: 6px 12px;
+  letter-spacing: 2px;
+  border-radius: 14px;
+  box-shadow: 0 0 12px rgba(0,0,0,0.1);
+  color: #2E2E2E;
+  text-align: center;
+">
+
+  <span class="bienvenido-latido" style="
+    display: block;
+    font-size: 1.85em;
+    font-weight: 900;
+    color: #B71C1C;
+    letter-spacing: 0px;
+    margin-bottom: 6px;
+    transition: transform 0.3s ease;
+  " onmouseover="this.style.transform='scale(1.12)'" onmouseout="this.style.transform='scale(1)'">
+    BIENVENIDOS
+  </span>
+  <span style="font-weight: 800;">AL SISTEMA DE</span><br>
+  <span style="font-weight: 900; color: #1A237E;">GESTIÓN DE NOTAS</span><br>
+  <span style="font-weight: 700;">DEL PROYECTO F.E</span>
+</h1>
+
+    <!-- 🔹 Botones alineados -->
+
+    <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; margin-bottom: 0px;">
+         <button onclick="mostrarFormularioRegistro()" class="boton-acceso bienvenido-latido"
+  style="background-color: #AD1457;"
+  onmouseover="this.style.backgroundColor='#880E4F'"
+  onmouseout="this.style.backgroundColor='#AD1457'">
+ 📇Registro📇<br> de Participantes
+</button>
+      <button onclick="activarSeccionParticipante()" class="boton-acceso bienvenido-latido"
+        style="background-color: #2E7D32;  "
+        onmouseover="this.style.backgroundColor='#1B5E20'"
+        onmouseout="this.style.backgroundColor='#2E7D32'">
+        Consulta de Notas de<br> 👨🏻‍🎓Participantes👩🏻‍🎓
+      </button>
+
+
+  <button onclick="mostrarCampoCodigo()" class="boton-acceso bienvenido-latido"
+        style="background-color: #1565C0;max-width: 180px;  padding: 6px 12px;"
+        onmouseover="this.style.backgroundColor='#0D47A1'"
+        onmouseout="this.style.backgroundColor='#1565C0'">
+        Acceso a <br>👨🏻‍🏫Facilitadores🧑🏻‍🏫
+      </button>
+   
+    </div>
+ 
+
+    <!-- 🔹 Campo de código oculto -->
+<div id="campoCodigo" style="display:none; margin-top: 8px; margin-right: 17px;">
+  <div style="position: relative; width: 220px; margin: auto;">
+    <input type="password" id="codigoFacilitador" placeholder="Ingrese código único" style="
+      padding: 10px 40px 10px 10px;
+      font-size: 16px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      width: 85%;
+      text-align: center;
+     
+    ">
+    <span onclick="toggleCodigo()" style="
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      font-size: 1em;
+      color: #555;
+    ">👁️‍🗨️</span>
+  </div>
+<div style="width: fit-content; margin: auto; text-align: center; margin-top: -10px;">
+  <button onclick="validarCodigoFacilitador()"
+    onmouseover="this.style.backgroundColor='#1B5E20'"
+    onmouseout="this.style.backgroundColor='#388E3C'"
+    style="
+      padding: 6px 12px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 6px;
+      background-color: #388E3C;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      
+    ">
+    Entrar
+  </button>
+</div>
+
+  <div id="mensajeError" style="margin-top: 10px; color: #C62828; font-weight: bold;"></div>
+</div>
+  </div>
+</div>
+
+
+
+
+<!-- Mensaje institucional -->
+<!-- Mensaje institucional flotante -->
+<div id="mensaje-registro" style="
+  display: none;
+  position: fixed;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  background-color: #ffffff;
+  border: 2px solid #ccc;
+  border-radius: 12px;
+  padding: 24px 32px;
+  max-width: 400px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+  text-align: center;
+  font-family: 'Segoe UI', sans-serif;
+">
+  <h2 id="mensaje-titulo" style="margin-top: 0; font-size: 24px;"></h2>
+  <p id="mensaje-texto" style="font-size: 18px; margin: 16px 0;"></p>
+  <button onclick="cerrarMensaje()" style="
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    background-color: #0078D4;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  ">Aceptar</button>
+</div>
+<div id="mensaje-registro" style="display:none; padding:12px; font-weight:bold; text-align:center; border-radius:6px;"></div>
+
+<!-- 🔹 Lógica JavaScript -->
+
+<div id="modal-exito" style="display: none; padding: 20px; border-radius: 8px; background-color: #e6f7e6; border: 1px solid #c8e6c9;">
+  <h3 style="margin-top: 0; color: #2e7d32;">Registro Exitoso</h3>
+  <p id="mensaje-exito" style="font-weight: bold;"></p>
+</div>
+
+<!-- Modal: Participante ya existe -->
+<div id="modal-duplicado" style="display: none; padding: 20px; border-radius: 8px; background-color: #fff3cd; border: 1px solid #ffeeba;">
+  <h3 style="margin-top: 0; color: #856404;">Participante ya existe</h3>
+  <p id="mensaje-duplicado" style="font-weight: bold;"></p>
+</div>
+
+
+<script>
+
+
+  
+function mostrarProyectoFE() {
+  // 🔄 Mostrar sección y bloque primero
+  document.getElementById("pantallaBienvenida").style.display = "none";
+  document.getElementById("seccionProyectoFE").style.display = "block";
+  document.getElementById("bloqueVisualInstitucional").style.display = "block";
+
+  // 🧭 Ocultar títulos si aplica
+  document.getElementById("tituloAcceso").style.display = "none";
+  document.getElementById("subtituloAcceso").style.display = "none";
+
+  // ✅ Scroll suave hacia el bloque, después de mostrarlo
+  setTimeout(() => {
+    const bloque = document.getElementById("bloqueVisualInstitucional");
+    if (bloque) {
+      bloque.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, 100); // Espera breve para asegurar visibilidad
+}
+
+function volverPantallaBienvenida() {
+  document.getElementById("seccionProyectoFE").style.display = "none";
+  document.getElementById("pantallaBienvenida").style.display = "flex";
+  document.getElementById("bloqueVisualInstitucional").style.display = "none";
+
+   const campoCodigo = document.getElementById("campoCodigo");
+  if (campoCodigo) {
+    campoCodigo.style.display = "none"; // ← solo se oculta, no se borra
+    campoCodigo.style.visibility = "hidden"; // ← opcional para reforzar
+    campoCodigo.style.pointerEvents = "none"; // ← evita interacción accidental
+  }
+  const botonFE = document.getElementById("botonProyectoFE");
+if (botonFE) {
+  botonFE.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+
+}
+  function toggleCodigo() {
+  const campo = document.getElementById("codigoFacilitador");
+  campo.type = campo.type === "password" ? "text" : "password";
+}
+function mostrarCampoCodigo() {
+  console.log("🔓 Activando campo de código");
+
+  // Mostrar campo de código
+  const campoCodigo = document.getElementById("campoCodigo");
+  if (campoCodigo) {
+    campoCodigo.style.display = "block";
+    campoCodigo.style.visibility = "visible";
+  }
+
+  // Enfocar input
+  const inputCodigo = document.getElementById("codigoFacilitador");
+  if (inputCodigo) {
+    inputCodigo.value = "";
+    inputCodigo.focus();
+  }
+
+  // Ocultar otros elementos si es necesario
+  const mensaje = document.getElementById("mensajeError");
+  if (mensaje) mensaje.textContent = "";
+
+  campoCodigo.style.display = "block";
+campoCodigo.style.visibility = "visible";
+campoCodigo.style.pointerEvents = "auto";
+campoCodigo.style.opacity = "1";
+document.getElementById("campoCodigo").style.display = "block";
+
+}
+
+function validarCodigoFacilitador() {
+  const codigo = document.getElementById("codigoFacilitador").value.trim();
+  const mensaje = document.getElementById("mensajeError");
+
+  const codigoValido = "FE2025"; // ← Código institucional validado
+
+  if (codigo === codigoValido) {
+    rolSeleccionado = "facilitador";
+    mensaje.textContent = "✅ Código válido. Redirigiendo...";
+    mensaje.style.color = "#2E7D32";
+document.getElementById("pantallaBienvenida").style.display = "none";
+    setTimeout(() => {
+      
+      document.getElementById("bloqueVisualInstitucional").style.display = "block";
+       document.getElementById("bloqueAcceso").style.display = "block";
+      //mostrarAcceso(); // ← Activa bloqueAcceso con rol facilitador
+       document.getElementById("tituloAcceso").style.display = "block";
+     document.getElementById("subtituloAcceso").style.display = "block";
+    }, 1000);
+  } 
+  
+  
+ else {
+  mensaje.innerHTML = `
+    <span style="font-size: 16px; font-weight: bold;">❌ CÓDIGO INCORRECTO</span><br>
+    <span style="font-size: 13px;">
+      Acceso solo para facilitadores. Si lo eres, comunícate con el administrador.
+    </span>
+  `;
+  mensaje.style.color = "#C62828";
+}
+}
+function activarSeccionParticipante() {
+     document.getElementById("bloqueVisualInstitucional").style.display = "block";
+     document.getElementById("tituloAcceso").style.display = "none";
+     document.getElementById("subtituloAcceso").style.display = "none";
+
+
+
+  const bienvenida = document.getElementById("pantallaBienvenida");
+  if (bienvenida) bienvenida.style.display = "none";
+
+  const bloqueFacilitador = document.getElementById("bloqueAcceso");
+  if (bloqueFacilitador) bloqueFacilitador.style.display = "none";
+
+  const bloqueParticipante = document.getElementById("bloqueParticipante");
+  if (bloqueParticipante) bloqueParticipante.style.display = "block";
+
+  const cedula = document.getElementById("cedulaParticipante");
+  const selector = document.getElementById("moduloElegido");
+  const moduloSelector = document.getElementById("moduloSelector");
+  const tabla = document.getElementById("tablaNotas1");
+
+  if (cedula) cedula.value = "";
+  if (selector) selector.innerHTML = '<option value="">-- Selecciona un módulo --</option>';
+  if (moduloSelector) {
+    moduloSelector.style.display = "none";
+    moduloSelector.style.border = "none"; // opcional
+  }
+  if (tabla) tabla.innerHTML = "";
+
+  // Protección contra doble clic accidental
+  document.querySelectorAll("button").forEach(btn => btn.disabled = true);
+  setTimeout(() => {
+    document.querySelectorAll("button").forEach(btn => btn.disabled = false);
+  }, 300);
+}
+
+
+
+function mostrarFormularioRegistro() {
+  const inscripcionesAbiertas = false; // ← Cambia a true cuando se habiliten
+
+  // 🔄 Ocultar pantalla de bienvenida y títulos
+  document.getElementById("pantallaBienvenida").style.display = "none";
+  document.getElementById("tituloAcceso").style.display = "none";
+  document.getElementById("subtituloAcceso").style.display = "none";
+
+  // 🔓 Mostrar contenido según estado de inscripción
+  if (inscripcionesAbiertas) {
+    document.getElementById("registro-participantes").style.display = "block";
+    document.getElementById("seccionInscripcionesCerradas").style.display = "none";
+  } else {
+    document.getElementById("registro-participantes").style.display = "none";
+    document.getElementById("seccionInscripcionesCerradas").style.display = "flex";
+  }
+
+  // ✅ Mostrar bloque visual institucional en ambos casos
+  document.getElementById("bloqueVisualInstitucional").style.display = "block";
+
+  // 🧭 Scroll suave hacia el bloque, después de mostrarlo
+  setTimeout(() => {
+    const bloque = document.getElementById("bloqueVisualInstitucional");
+    if (bloque) {
+      bloque.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, 100); // Espera breve para asegurar visibilidad
+}
+</script>
+
+
+
+<div id="bloqueVisualInstitucional" style="text-align: center; margin-bottom: 5px;">
+
+  <!-- Imagen institucional -->
+  <img src="https://imgur.com/1oYpJ4z.png"
+       alt="Imagen institucional"
+       style="max-width: 100%; height: auto; border-radius: 15px; box-shadow: 0 0 10px rgba(0,0,0,0.2);">
+  
+  <h2 id="saludoInstitucional"
+      style="display: none; margin-top: 12px; font-size: 24px; color: #00703C; font-weight: bold;">
+    Bienvenid@ facilitador
+  </h2>
+
+  <!-- 🔐 Título que solo aparece en acceso -->
+  <h2 id="tituloAcceso"
+      style="margin-top: 6px;  margin-bottom: 0px; font-size: 28px; color: #005baa;">🔐 ACCESO SISTEMA</h2>
+  <h3 id="subtituloAcceso"
+      style="margin-top: 0; font-size: 20px; color: #145A32;">REGISTRO DE NOTAS</h3>
+
+  <!-- 📝 Título que solo aparece en sesión activa -->
+  <h2 id="tituloNotas"
+      style="text-align: center; display: none; margin-top: 6px; margin-bottom: 0px; font-size: 28px; color: #00703C;">📝REGISTRO DE NOTAS</h2>
+  <h3 id="subtituloNotas"
+      style="text-align: center; display: none; margin-top: 0; font-size: 20px; color: #145A32;">
+            
+      </h3>
+      <h2 id="tituloAdmin"
+      style="text-align: center; display: none; margin-top: 6px; margin-bottom: 0px; font-size: 28px; color: #00703C;">🧑‍💻SECCIÓN ADMINISTRADOR🧑‍💻</h2>
+
+<div id="mensajeSesion" style="display: none; margin-top: 12px; font-weight: bold; color: #FF0000; text-align: center;">
+  Sesión Activa por: <span id="nombreFacilitador"></span><br>
+    <span id="nombreModulo" style="display: block; margin-top: 1px; color: #2A6BD6;"></span>
+    
+    <div id="contenedorGuiaPDF" style="display: none; margin-bottom: 0px;">
+  <a id="enlaceGuiaPDF" href="#" target="_blank" style="text-decoration:none;">
+    <!-- Ícono PDF SVG -->
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#d32f2f" viewBox="0 0 24 24">
+      <path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6H6zm7 1.5L18.5 9H13V3.5zM8 13h1.5v1.5H8V13zm2.25 0H12v3H10.25v-3zM13 13h1.5v1.5H13V13zm2.25 0H17v3h-1.75v-3z"/>
+    </svg>
+ <span style="font-size: 18px; text-decoration:underline;">Ver Guía del Módulo🔰</span>
+  </a>
+</div>
+<div id="contenedorBotones" style="display: none; justify-content: center; gap: 1px; margin-top: 1px;">
+    <span id="contenedorBotonDescripcion"></span>
+  </div>
+
+   <button 
+  id="btnAdmin" 
+  class="btnAdmin"
+  style="background-color: #0D47A1; color: white; border: none; padding: 10px 18px; cursor: pointer; font-weight: bold;"
+  onmouseover="this.style.backgroundColor='#08306B'"
+  onmouseout="this.style.backgroundColor='#0D47A1'">
+  📟PANEL DE CONTROL INSTITUCIONAL📟
+</button>
+      
+</div>
+
+
+<div id="seccionDescripcion" style="display: none; margin-top:1em;">
+ 
+ 
+    <div id="contenidoDescripcion"></div>
+      <div id="btnDescripcion">
+    <button onclick="cerrarDescripcion()"  style="margin-bottom:1em;">Cerrar</button>
+  </div>
+  
+</div>
+
+
+<div id="seccionProyectoFE" style="display: none; padding: 30px; font-family: 'Times New Roman', serif; max-width: 850px; margin: auto; text-align: left; color: #333;">
+  <h2 style="color: #1A237E; font-weight: bold; margin-bottom: 12px; font-size: 22px;text-align: center;"><strong>📘 PROYECTO F.E</strong><br> Formación Integral en Evangelismo y Comunicación Cristiana</h2>
+
+  <p style="font-size: 17px; line-height: 1.6; margin-bottom: 16px; text-align: justify;">
+    En el corazón del llamado cristiano se encuentra una misión ineludible: anunciar las buenas nuevas de salvación. Este programa nace como respuesta estratégica al mandato de Mateo 28:19, formando comunicadores fieles, preparados para compartir el evangelio con claridad, convicción y compasión.
+  </p>
+
+  <p style="font-size: 17px; line-height: 1.6; margin-bottom: 16px;text-align: justify;">
+    Cada módulo ha sido diseñado para integrar verdades bíblicas profundas con habilidades prácticas que potencien la predicación, el testimonio y la enseñanza en contextos diversos. Aquí confluyen teología y estrategia, Palabra eterna y dinámicas contemporáneas.
+  </p>
+
+  <p style="font-size: 17px; line-height: 1.6; margin-bottom: 16px;text-align: justify;">
+    Esta formación está dirigida a líderes, ministros y creyentes comprometidos que deseen comunicar a Cristo con excelencia, ya sea en púlpitos, aulas, redes sociales o conversaciones cotidianas.
+  </p>
+
+  <h3 style="color: #B71C1C; font-weight: bold; margin-top: 30px;">📅 Detalles del Programa</h3>
+  <ul style="font-size: 17px; line-height: 1.6; margin-left: -10px;">
+    <li><strong>Duración:</strong> 5 meses</li>
+    <li><strong>Frecuencia:</strong> 1 sesión por semana</li>
+    <li><strong>Certificación:</strong> Se entregará certificado de participación</li>
+  </ul>
+
+  <h3 style="color: #1565C0; font-weight: bold; margin-top: 30px;">🧩 Módulos Formativos</h3>
+  <ol style="font-size: 17px; line-height: 1.8; margin-left: -10px;">
+    <li><strong>Módulo I — Evangelismo<br>¿Cómo Compartir la Fe?</strong><br>
+      Fundamentos bíblicos del evangelismo y técnicas prácticas para compartir tu testimonio.
+    </li>
+    <li><strong>Módulo II — Oratoria<br>"Ecos del Futuro"</strong><br>
+      Habilidades para comunicar mensajes bíblicos con claridad y pasión.
+    </li>
+    <li><strong>Módulo III — Capacitación Evangelística<br>"Estrategias del Reino"</strong><br>
+      Planificación de campañas evangelísticas y liderazgo de equipos de trabajo.
+ 
+    <li><strong>Módulo IV — Capacitación Vocal y Musical<br>"Alabanzas que Transforman"</strong><br>
+      Técnicas vocales, musicales y dirección de alabanza para impactar vidas a través de la adoración.
+    </li>
+  </ol>
+
+  <h3 style="color: #2E7D32; font-weight: bold; margin-top: 30px;">🎁 Beneficios</h3>
+  <ul style="font-size: 17px; line-height: 1.6; margin-left: 20px;">
+    <li>Enseñanza bíblica sólida</li>
+    <li>Herramientas aplicables en contextos reales</li>
+    <li>Certificación institucional</li>
+  </ul>
+
+  <p style="font-size: 17px; line-height: 1.6; margin-top: 20px; font-weight: bold; color: #C62828;text-align: center;" class= "bienvenido-latido">
+    📣 <strong>PRÓXIMAMENTE:</strong><br> Se abrirán inscripciones. Sé parte de esta experiencia transformadora.
+  </p>
+<br>
+  <p style="font-size: 16px; font-style: italic; margin-top: 10px;text-align: center;">
+    <strong>Iglesia Cristiana Evangélica Cristo Rey</strong>
+  </p>
+
+  <!-- 🔙 Botón para regresar -->
+  <div style="text-align: center; margin-top: 30px; font-size: 20px;">
+    <button onclick="volverPantallaBienvenida()" class="boton-acceso"
+      style="background-color: #B71C1C;"
+      onmouseover="this.style.backgroundColor='#880E4F'"
+      onmouseout="this.style.backgroundColor='#B71C1C'">
+      🔙 Regresar
+    </button>
+  </div>
+</div>
+</div>
+<div id="seccionInscripcionesCerradas" style="
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background-color: #F3F3F3;
+  font-family: 'Segoe UI', sans-serif;
+  color: #2E2E2E;
+  text-align: center;
+  padding: 20px;
+">
+  <div style="
+    background-color: #FFF;
+    padding: 70px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    max-width: 600px;
+  ">
+    <h2 style="color: #B71C1C; font-size: 1.8em; margin-bottom: 20px; margin-top: -40px;">INSCRIPCIONES CERRADAS<br>🔒</h2>
+    <p style="font-size: 1.2em; font-weight: 500; margin-bottom: 10px; margin-top: -10px;">
+      Actualmente no se están recibiendo nuevos registros.
+    </p>
+    <p style="font-size: 1.1em; color: #1A237E;">
+      Próxima apertura:<br> <strong>01 Diciembre 2025</strong><br>
+      Mantente atento a los canales oficiales del Proyecto F.E.<br>
+      Y a sus respectivos coordinadores.
+    </p>
+    <p style="font-size: 1.1em; margin-top: 20px;margin-bottom: -40px;">
+     <strong>DIOS TE BENDIGA</strong>
+      </p>
+  </div>
+  <div style="text-align: center; margin-top: 0px;">
+  <button onclick="regresarPantalla()" class="boton-acceso"
+    style="background-color: #9E9E9E; color: #000000; font-size: 16px; padding: 6px 12px; border-radius: 6px;"
+    onmouseover="this.style.backgroundColor='#757575'"
+    onmouseout="this.style.backgroundColor='#9E9E9E'">
+    🔙 Regresar
+  </button>
+</div>
+</div>
+<div id="modalError" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.4); justify-content:center; align-items:center; z-index:9999;">
+  <div style="background:#F8D7DA; color:#721C24; padding:20px; border-radius:10px; max-width:400px; text-align:center; box-shadow:0 4px 12px rgba(0,0,0,0.2);">
+    <h3 style="margin-top:0;">❌ Contraseña incorrecta</h3>
+    <p>Por favor verifica tus credenciales.</p>
+    <button onclick="cerrarModalError()" style="margin-top:10px; padding:8px 16px; background:#721C24; color:white; border:none; border-radius:6px; cursor:pointer;">Aceptar</button>
+  </div>
+</div>
+  <div id="bloqueAcceso">  
+       <label>🏫 Sede</label>
+        <select id="sede" onchange="actualizarFacilitadores()">
+     <option value="">-- Seleccione una sede --</option>
+      </select>
+
+  <label>📘 Módulo</label>
+       <select id="modulo" onchange="actualizarFacilitadores()">
+    <option value="">-- Seleccione un módulo --</option>
+        </select>
+
+     <label>👩‍🏫 Facilitador</label>
+       <select id="facilitador">
+     <option value="">-- Seleccione un facilitador --</option>
+     </select>
+
+        <div style="position: relative;">
+          
+        <label>🔑 Contraseña</label>
+  <input type="password" id="clave" placeholder="Contraseña" />
+  <span onclick="toggleClave()" style="
+    position: absolute;
+    right: 10px;
+    top: 70%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 18px;">
+    👁️‍🗨️
+  </span>
+</div>
+<div id="advertenciaClick" style="display:none; color:darkred; font-weight:bold; margin-top:8px;">
+  ⚠️ Acción ya registrada. Por favor, espera la validación institucional.
+</div>
+<div style="display: flex; gap: 12px; margin-top: 5px;">
+
+<button 
+  id="btnAcceder" 
+  onclick="validarAcceso()"
+  style="
+    background-color: #2E7D32;       /* Verde institucional */
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    transition: background-color 0.3s ease;
+  "
+  onmouseover="this.style.backgroundColor='#1B5E20'"
+  onmouseout="this.style.backgroundColor='#2E7D32'"
+>
+  🔐 Acceder
+</button>
+
+<div id="advertenciaClick" style="display:none; color:darkred; font-weight:bold; margin-top:8px;">
+</div>
+
+        <button 
+  id="btnCronogramas" 
+  style="background-color: #1976D2; color: white; border: none; padding: 8px 16px; cursor: pointer;"
+  onmouseover="this.style.backgroundColor='#1565C0'"
+  onmouseout="this.style.backgroundColor='#1976D2'">
+  📅 Ver cronograma
+</button>
+</div>
+
+      <div id="mensajeAcceso" style=" margin-top:15px; font-weight:bold; color:#005baa;">
+
+      </div>
+<div id="guiaGeneralPDF" style="margin-top:6px; display:flex; justify-content:center;">
+  <a href="https://drive.google.com/file/d/1W8xMDxE4jrGulXaB_GhYIxVpul3MpKFf/view?usp=drive_link" target="_blank" style="display:flex; align-items:center; gap:8px; text-decoration:none; font-weight:bold; color:#d32f2f;">
+    <!-- Ícono PDF SVG -->
+    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="#d32f2f" viewBox="0 0 24 24">
+      <path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6H6zm7 1.5L18.5 9H13V3.5zM8 13h1.5v1.5H8V13zm2.25 0H12v3H10.25v-3zM13 13h1.5v1.5H13V13zm2.25 0H17v3h-1.75v-3z"/>
+    </svg>
+    <span style="text-decoration:underline;">GUIA PROYECTO FE</span>
+  </a>
+</div>
+<div style="text-align: center; margin-top: 0px;">
+  <button onclick="regresarPantalla()" class="boton-acceso"
+    style="background-color: #9E9E9E; color: #000000; font-size: 16px; padding: 6px 12px; border-radius: 6px;"
+    onmouseover="this.style.backgroundColor='#757575'"
+    onmouseout="this.style.backgroundColor='#9E9E9E'">
+    🔙 Regresar
+  </button>
+</div>
+     
+ </div>
+ <section id="seccionCronograma" style="display:none;">
+  <div id="cronogramaCuadro">
+    <h2>🗓️Cronograma de módulos</h2>
+    <table class="tabla-cronogramas">
+      <thead>
+        <tr>
+          <th>Facilitador</th>
+          <th>Módulo</th>
+          <th>Sede</th>
+          <th>Inicio</th>
+          <th>Final</th>
+        </tr>
+      </thead>
+      <tbody id="tbodyCronogramas"></tbody>
+    </table>
+    <button id="cerrarCronograma">↩️ Volver</button>
+  </div>
+</section>
+
+<div id="bloqueNotas" style="display:none;">
+
+    <div id="formNotas" style="display:none;">
+
+
+     <label class="labelInstitucional" style="font-size: 20px;">🧑‍🎓 Participante:</label>
+<select id="participante" onchange="verificarNotasExistentes()">
+      <option value="">-- Seleccione un participante --</option>
+    </select>
+<div style="
+  display: inline-flex;
+  align-items: center;
+  background-color: #F5F5F5;
+  padding: 4px 6px;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  font-family: 'Segoe UI', sans-serif;
+  max-width: fit-content;
+">
+  <span style="
+    font-weight: 600;
+    color: #000000;
+    margin-right: 8px;
+    font-size: 16px;
+  ">🆔 Cédula:</span>
+  <span id="cedulaMostrada" style="
+    font-weight: bold;
+    color: #333;
+    font-size: 16px;
+    display: inline-block;
+    border-radius: 4px;
+  "></span>
+</div>
+
+
+<!-- Contenedor principal horizontal -->
+<div class="grupoNotas" style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: flex-start;">
+
+  <!-- Nota 1 -->
+  <div style="flex: 0 0 calc(50% - 8px);">
+    <label class="labelInstitucional">📝 Nota 1</label>
+    <input type="number" class="inputNota" id="nota1" placeholder="Evaluación Escrita">
+  </div>
+
+  <!-- Nota 2 -->
+  <div style="flex: 0 0 calc(50% - 8px);">
+    <label class="labelInstitucional">📝 Nota 2</label>
+    <input type="number" class="inputNota" id="nota2" placeholder="Evaluación Práctica">
+  </div>
+
+  <!-- Nota 3 -->
+<div id="bloqueNota3" style="flex: 0 0 calc(50% - 8px); display: none;">
+    <label class="labelInstitucional">📝 Nota 3</label>
+    <input type="number" class="inputNota" id="nota3" placeholder="Participación">
+  </div>
+
+  <!-- Nota 4 (condicional) -->
+  <div id="bloqueNota4" style="flex: 0 0 calc(50% - 8px); display: none;">
+    <label class="labelInstitucional">📝 Nota 4</label>
+    <input type="number" class="inputNota" id="nota4" placeholder="Evaluación">
+  </div>
+ <!-- Nota 5 (condicional) -->
+  <div id="bloqueNota5" style="flex: 0 0 calc(50% - 8px); display: none;">
+    <label class="labelInstitucional">📌 Nota 5</label>
+    <input type="number" class="inputNota" id="nota5" placeholder="Opcional">
+  </div>
+   <!-- Nota 5 (condicional) -->
+  <div id="bloqueAsist" style="flex: 0 0 calc(50% - 8px); display: none;">
+    <label class="labelInstitucional">🗓️ N° de Asistencia</label>
+    <input type="number" class="inputNota" id="Asistencia" placeholder="Asistencias en el módulo">
+  </div>
+</div>
+    <div id="grupoAccionNotas" style="display:flex; gap:10px; margin-top:15px; flex-wrap:wrap;">
+      <button onclick="guardarNotas()">✅Guardar Notas</button>
+      <button onclick="limpiarNotas()">🧹Limpiar Campos</button>
+      <button onclick="consultarNotas()">🔍Consultar Notas</button>
+ 
+      <div id="mensajeNotas"></div>
+      <div id="resumenAvance" style="margin-top:10px; color:#005baa;"></div>
+    </div>
+
+    <div id="grupoBotonesNotas" style="display:flex; gap:10px; margin-top:15px; flex-wrap:wrap;">
+   
+      <button id="btnModificar" onclick="modificarNotas()">📝Modificar Notas</button>
+      <button onclick="eliminarNotas()"style="background-color:#D3D3D3; color:black; font-weight:bold;border:2px solid black;">🗑️Eliminar Notas</button>
+    </div>
+  </div>
+          <div id="tablaNotas" style="margin-top:1rem;"></div>
+         <div id="contenedorIniciar" style="display: flex; justify-content: center; margin-top: 10px;">
+  <button id="btnIniciar"
+    onclick="mostrarBloqueAcceso()"
+    style="
+      background-color: #B71C1C;       /* Rojo institucional fuerte */
+      color: #FFFFFF;                  /* Letras blancas */
+      padding: 8px 16px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+      transition: background-color 0.3s ease;
+    "
+    onmouseover="this.style.backgroundColor='#8B0000'"
+    onmouseout="this.style.backgroundColor='#B71C1C'"
+  >
+    ⏻ Cerrar Sesión
+  </button>
+</div>
+
+       </div>
+<div id="bloqueReporte" style="display: none; text-align: center; margin-top: 0px;">
+  <h2 style="color:#005baa; font-size:24px;">📊 REPORTE GENERAL</h2>
+
+  <!-- Selector de cohorte -->
+  <div style="text-align: center; margin-top: 10px;">
+    <label for="selectCohorte" style="display: block; margin-bottom: 4px; font-weight: bold;">📘 Cohorte:</label>
+    <select id="selectCohorte"
+      style="width: 180px; padding: 6px 4px; font-size: 15px; border-radius: 6px; text-align-last: center;">
+      <option value="">-- Seleccione cohorte --</option>
+    </select>
+  </div>
+
+  <!-- Botones -->
+  <div id="botonesReporte" style="margin-bottom: 8px; display: flex; justify-content: center; gap: 12px;">
+    <button id="btnVerReporte" onclick="mostrarReporteNotas()"
+      style="padding: 6px 14px; background-color: #6A1B9A; color: white; border: none; border-radius: 6px; font-size: 15px; cursor: pointer;">
+      📊 Ver Reporte
+    </button>
+
+    <button onclick="cerrarResumenYSaltarAdmin()"
+      style="padding: 6px 14px; background-color: #0D47A1; color: white; border: none; border-radius: 6px; font-size: 15px; cursor: pointer;">
+      🔙 Volver a sección Admin
+    </button>
+  </div>
+
+  <div id="tablaReporteNotas" style="margin-top: 15px;"></div>
+</div>
+  
+  <!-- Modal duplicado -->
+<div id="modalDuplicado"
+     style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.4); z-index:1000;">
+  <div style="background:#fff; padding:20px; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.3); width:90%; max-width:400px; margin:15% auto; text-align:center;">
+    <h3 style="color:#b10000;">⚠️ Participante ya registrado</h3>
+    <p id="textoDuplicado">Este participante ya tiene notas registradas.<br><br>¿Deseas modificar las notas?</p>
+    <div style="display:flex; justify-content:center; gap:10px; margin-top:15px;">
+      <button onclick="aceptarModificarNotas()" style="background-color:#00703C; color:#fff; padding:10px 20px; border:none; border-radius:6px; font-weight:bold; cursor:pointer;">✅ Sí</button>
+      <button onclick="cancelarModificarNotas()" style="background-color:#b10000; color:#fff; padding:10px 20px; border:none; border-radius:6px; font-weight:bold; cursor:pointer;">❌ No</button>
+    </div>
+  </div>
+</div>
+<div id="cargandoAcceso" style="display: none; text-align: center; font-weight: bold; padding: 10px; background-color: #E5F0FF; color: #2B5D9F; border-radius: 6px;">
+  🔄 Cargando acceso institucional...
+</div>
+
+<div id="mensajeCargaFormulario" style="display: none; text-align: center; font-weight: bold; background-color: #F0F8F4; color: #1A6D3B; padding: 10px; border-radius: 6px;">
+  ⏳ Procesando identidad formativa...
+</div>
+
+<div id="seccionAdmin" style="display:none; margin-top: 1px;">
+ 
+
+  <button id="btnCambiarClave" onclick="abrirModalClave()" style="
+  background-color:#005A9C;
+  color:white;
+  padding:8px 16px;
+  border:none;
+  border-radius:6px;
+  font-weight:bold;
+  cursor:pointer;
+">
+  🔐 Cambiar contraseña
+</button>
+
+<button
+  id="btnResumenPorSede"
+  onclick="mostrarResumenPorSede()"
+  onmouseover="this.style.backgroundColor='#08306B'"
+  onmouseout="this.style.backgroundColor='#0D47A1'"
+  style="
+    margin: 2px;
+    padding: 8px 16px;
+    font-size: 16px;
+    border: none;
+    border-radius: 6px;
+    background-color: #005A9C;
+    color: #FFFFFF;
+    cursor: pointer;
+    display: none; /* Oculto por defecto */
+  ">
+  📊 Resumen por sede
+</button>
+
+
+  <!-- Contenedor de botones en línea -->
+   
+      <button onclick="abrirSeccionReporteGeneral()">📊 Reporte General por módulo</button>
+<button onclick="volverAlRegistro()">↩️ Volver al Registro de Notas</button>
+</div>
+
+
+<div id="seccionResumenPorSede" style="display: none; margin-top: 5px; padding: 16px; border: 1px solid #ccc; border-radius: 6px; align-items: center; text-align: center;">
+
+  <h4 style="color: #0D47A1; margin: 2px; line-height: 1.5;">📊RESUMEN POR SEDE</h4>
+
+  <div id="bloqueSelector" style="margin-bottom: 4px;">
+  <label for="selectSede" style="
+    display: block;
+    margin: 4px;
+    padding: 0;
+    line-height: 1;
+  ">🏫 Sede:</label>
+
+  <select id="selectSede" onchange="actualizarCohortesPorSede()" style="
+    margin: 4px;
+    padding: 2px 6px;
+    line-height: 1;
+  ">
+    <option value="">-- Seleccione sede --</option>
+    <!-- Opciones dinámicas -->
+  </select>
+
+  <label for="selectCohort" style="display: block; margin: 4px;">📘 Cohorte:</label>
+<select id="selectCohort" style="margin: 4px; padding: 6px; font-size: 14px;">
+  <option value="">-- Seleccione cohorte --</option>
+</select>
+
+</div>
+  
+
+
+  <div id="bloqueBotones" style="margin-bottom: 4px;">
+    <button id="btnResumenToggle"
+      onclick="verResumenPorSede()"
+      onmouseover="this.style.backgroundColor='#08306B'"
+      onmouseout="this.style.backgroundColor='#0D47A1'"
+      style="
+        margin: 2px;
+        padding: 4px 8px;
+        font-size: 16px;
+        border: none;
+        border-radius: 2px;
+        background-color: #0D47A1;
+        color: #FFFFFF;
+        cursor: pointer;
+      ">
+      📊Ver resumen
+    </button>
+
+<button
+  onclick="cerrarResumenYSaltarAdmin()"
+  onmouseover="this.style.backgroundColor='#08306B'"
+  onmouseout="this.style.backgroundColor='#0D47A1'"
+  style="
+    margin: 2px;
+    padding: 4px 8px;
+    font-size: 16px;
+    border: none;
+    border-radius: 12px;
+    background-color: #0D47A1;
+    color: #FFFFFF;
+    cursor: pointer;
+  ">
+  🔙 Cerrar Resumen
+</button>
+  </div>
+
+
+  <div id="tablaResumenPorSede" style="margin-top: 10px;"></div>
+</div>
+
+<div id="bloqueParticipante" style="display:none; padding: 10 px; max-width: 1000px; margin: auto; text-align: center;">
+  <h2 style="color: #2E7D32; font-weight: bold; margin-bottom: 5px;">🔍CONSULTA DE NOTAS🔎</h2>
+  <h3 style="color: #2E7D32; font-weight: bold; margin-bottom: 20px;">🎓 PARTICIPANTES🎓</h3>
+
+  <label for="cedulaParticipante" style="display: flex;margin-left: 95px;">
+  🆔 Cédula de identidad:
+</label>
+<input type="text" id="cedulaParticipante" placeholder="Ingresa tu cédula" 
+  style="
+    margin-top: 5px; 
+    padding: 8px;
+    width: 60%;
+    font-size: 16px;
+    margin-bottom: 8px;     /* Espacio inferior para separar del siguiente bloque */
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  ">
+  
+  <div id="nombreVerificado" style="margin-bottom: 4px; font-weight: bold; color: #2E7D32;"></div>
+
+<button onclick="buscarModulos()"
+  onmouseover="this.style.backgroundColor='#1B5E20'"
+  onmouseout="this.style.backgroundColor='#388E3C'"
+  style="
+    display: inline-block;         /* Evita expansión automática */
+    padding: 4px 10px;             /* Ajustable: altura y ancho interno */
+    font-size: 17px;               /* Tamaño de texto solicitado */
+    font-weight: bold;
+    border-radius: 6px;            /* Curvatura adaptable */
+    background-color: #388E3C;
+    color: white;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;          /* Evita salto de línea */
+    width: auto;                  /* Se adapta al contenido */
+    max-width: fit-content;       /* Limita expansión innecesaria */
+    margin-bottom: 2px;           /* Espaciado inferior */
+  ">
+  🔍 Buscar cédula
+</button>
+
+  <div id="moduloSelector" style="display:none; margin-bottom: 0px;">
+    <label>📘 Módulo</label><br>
+    <select id="moduloElegido" style="margin-top: 0px; padding: 2px; width: 60%;">
+      <option value="">-- Seleccione un módulo --</option>
+      <!-- Opciones dinámicas -->
+    </select><br>
+
+    <button onclick="mostrarNotas()" style="padding: 5px 10px; background-color: #1565C0; color: white; border: none; border-radius: 6px; font-weight: bold;">
+      📊 Ver notas
+    </button>
+    <button onclick="consultarOtroParticipante()" style="margin-top: 10px; padding: 10px 20px; background-color: #BDBDBD; color: #000; border: none; border-radius: 6px; font-weight: bold;">
+  👤 Consultar otro participante
+</button>
+  </div>
+  
+
+  <div id="tablaNotas1" style="margin-top: 2px;"></div>
+<div style="text-align: center; margin-top: 2px;">
+  <button onclick="regresarPantalla()" class="boton-acceso"
+    style="background-color: #9E9E9E; color: #000000; font-size: 16px; padding: 4px 10px; border-radius: 6px;max-width: 120px;"
+    onmouseover="this.style.backgroundColor='#757575'"
+    onmouseout="this.style.backgroundColor='#9E9E9E'">🔙 Regresar</button>
+</div>
+</div>
+
+
+<section id="registro-participantes" style="background-color: transparent; padding: 24px; border-radius: 12px; max-width: 600px; margin: auto;">
+  <!-- contenido del formulario -->
+<div style="text-align: center;">
+  <div style="
+    display: inline-block;
+    background-color: #1973D1;
+    color: #FFFFFF;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    font-size: 24px;
+    text-align: center;
+    padding: 14px 22px;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    margin: 10x auto 40px auto;
+    border: 2px solid #BDBDBD;
+    border-bottom: 4px solid #BDBDBD;
+    line-height: 1.3;">
+    📝 <strong>REGISTRO DE PARTICIPANTES</strong>
+  </div>
+</div>
+    
+  <form id="form-registro">
+    <div class="campo">
+      <label for="nombre">👤 Nombres y Apellidos:(Completos)</label>
+      <input type="text" id="nombre" name="nombre" required pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+" title="Solo se permiten letras y espacios">
+    </div>
+
+    <div class="campo">
+        <label for="cedula">🆔 Cédula de Identidad:</label>
+  <div style="display: flex; align-items: center;">
+    <input type="text" id="cedula" name="cedula" required 
+      pattern="\d{1,8}" maxlength="8" title="Máximo 8 números"
+      style="flex: 1; padding: 8px; border-radius: 6px; border: 1px solid #ccc; font-size: 1em;">
+    
+  </div>
+    </div>
+<div id="mensaje" style="margin-top:10px; font-weight:bold; color:#b00;"></div>
+
+    <div class="campo">
+  <label for="fecha-nacimiento">🎂 Fecha de Nacimiento:</label>
+  <input type="date" id="fecha-nacimiento" name="fecha-nacimiento" required>
+  <small id="error-edad" style="color: red; display: none;">Debe tener al menos 11 años.</small>
+</div>
+
+  <label for="sexo">⚧ Sexo:</label>
+  <select id="sexo" name="sexo" required style="width: 100%; padding: 14px; border-radius: 8px; border: 1px solid #ccc; font-size: 1em;">
+    <option value="">-- Selecciona sexo --</option>
+    <option value="M">Masculino</option>
+    <option value="F">Femenino</option>
+  </select>
+
+    <div class="campo">
+      <label for="correo">📧 Correo Electrónico:</label>
+      <input type="email" id="correo" name="correo" required>
+    </div>
+
+   <div class="campo">
+  <label for="telefono">📞 Teléfono:</label>
+  <input type="tel" id="telefono" name="telefono" required
+    placeholder="Ej: 04145555555" title="Incluye código nacional"
+    pattern="\d{10,11}" maxlength="11"
+    style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ccc;">
+</div>
+
+    <div class="campo">
+      <label for="direccion">🏠 Dirección de Residencia:</label>
+      <input type="text" id="direccion" name="direccion" required>
+    </div>
+
+    <div class="campo">
+      <label for="iglesia">⛪ Iglesia donde te congregas:</label>
+      <input type="text" id="iglesia" name="iglesia" required>
+    </div>
+
+
+<div>
+  <label for="sede1">🏢 Sede:</label>
+  <select id="sede1" name="sede1" style="width: 100%; padding: 14px; border-radius: 8px; border: 1px solid #ccc; font-size: 1em;">
+    <option value="">-- Seleccione una sede --</option>
+  </select>
+</div>
+
+<div style="display: flex; gap: 10px;">
+   <button 
+    type="submit" 
+    style="background-color: #1976D2; color: white; border: none; padding: 8px 16px; cursor: pointer; font-size: 15px"
+    onmouseover="this.style.backgroundColor='#1565C0'"
+    onmouseout="this.style.backgroundColor='#1976D2'">
+    📝 Registrar
+  </button>
+
+  <button 
+    type="reset" 
+    style="background-color: #2196F3; color: white; border: none; padding: 8px 16px; cursor: pointer; font-size: 15px"
+    onmouseover="this.style.backgroundColor='#1E88E5'"
+    onmouseout="this.style.backgroundColor='#2196F3'">
+    🧹 Limpiar campos
+  </button>
+
+
+  <button onclick="regresarPantalla()" class="boton-acceso"
+    style="background-color: #9E9E9E; color: #000000; font-size: 16px; padding: 6px 12px; border-radius: 4px; cursor: pointer;"
+    onmouseover="this.style.backgroundColor='#757575'"
+    onmouseout="this.style.backgroundColor='#9E9E9E'">
+    Regresar
+  </button>
+</div>
+    </div>
+ <button id="btnModificar" onclick="modificarFormulario()" style="display:none;">Modificar</button>
+<button id="btnLimpiar" onclick="limpiarFormulario()" style="display:none;">Limpiar</button>
+  </form>
+</section>
+
+  <script>
+    
+function cargarCohortesParaReporte() {
+  const sede = document.getElementById("sede").value;
+  const modulo = document.getElementById("modulo").value;
+  const facilitador = document.getElementById("facilitador").value;
+
+  if (!sede || !modulo || !facilitador) {
+    alert("⚠️ Debes seleccionar sede, módulo y facilitador antes de generar el reporte.");
+    return;
+  }
+
+  google.script.run.withSuccessHandler(function(cohortes) {
+    const selector = document.getElementById("selectCohorte");
+    selector.innerHTML = "<option value=''>-- Seleccione cohorte --</option>";
+
+    if (cohortes.length === 0) {
+      selector.innerHTML += "<option disabled>⚠️ No hay cohortes asignados</option>";
+      return;
+    }
+
+    cohortes.forEach(function(c) {
+      const opcion = document.createElement("option");
+      opcion.value = c;
+      opcion.textContent = c;
+      selector.appendChild(opcion);
+    });
+
+    selector.addEventListener("change", function () {
+      const btn = document.getElementById("btnVerReporte");
+      if (btn && selector.value !== "") {
+        btn.disabled = false;
+        btn.style.display = "inline-block";
+        btn.style.pointerEvents = "auto";
+      }
+
+      
+      document.getElementById("tablaReporteNotas").innerHTML = "";
+     
+    });
+  }).obtenerCohortesAsignados(sede, modulo, facilitador);
+}
+
+function cargarCohortes() {
+  const sedeSeleccionada = document.getElementById("selectSede").value;
+
+  if (sedeSeleccionada && sedeSeleccionada.trim() !== "") {
+    google.script.run
+      .withSuccessHandler(mostrarCohortes)
+      .obtenerCohortesPorSede(sedeSeleccionada);
+  } else {
+    alert("Por favor selecciona una sede válida.");
+  }
+}
+
+function mostrarCohorteEnPantalla(cedula) {
+  google.script.run.withSuccessHandler(function(cohorte) {
+    const bloque = document.getElementById("cohorteMostrada");
+    if (bloque) {
+      bloque.textContent = cohorte;
+    }
+  }).obtenerCohorteFrontend(cedula);
+}
+
+      document.addEventListener("DOMContentLoaded", function () {
+    const inputClave = document.getElementById("clave");
+
+    if (inputClave) {
+      inputClave.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+          event.preventDefault(); // evita envío accidental
+          validarAcceso();        // activa el botón virtualmente
+        }
+      });
+    }
+  });
+
+
+document.addEventListener("DOMContentLoaded", function () {
+    const inputCodigo = document.getElementById("codigoFacilitador");
+
+    if (inputCodigo) {
+      inputCodigo.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+          event.preventDefault(); // evita envío de formulario
+          validarCodigoFacilitador(); // permite múltiples intentos
+        }
+      });
+    }
+  });
+
+
+    function mostrarResumenPorSede() {
+  document.getElementById("seccionAdmin").style.display = "none";
+  document.getElementById("mensajeSesion").style.display = "none";
+  document.getElementById("seccionResumenPorSede").style.display = "block";
+    document.getElementById("contenedorBotones").style.display = "none";
+  document.getElementById('contenedorGuiaPDF').style.display = 'none';
+}
+
+function cerrarResumenYSaltarAdmin() {
+  document.getElementById("mensajeSesion").style.display = "block";
+  document.getElementById("seccionResumenPorSede").style.display = "none";
+  document.getElementById("seccionAdmin").style.display = "block";
+  document.getElementById("bloqueReporte").style.display = "none";
+  document.getElementById("contenedorGuiaPDF").style.display = "block";
+  document.getElementById("contenedorBotones").style.display = "block";
+
+  const resumen = document.getElementById("tablaResumenPorSede");
+  resumen.style.display = "none";
+  resumen.innerHTML = "";
+
+  const reporte = document.getElementById("tablaReporteNotas");
+  reporte.style.display = "none";
+  reporte.innerHTML = "";
+
+  document.getElementById("btnResumenToggle").textContent = "📊Ver resumen";
+
+  const selectSede = document.getElementById("selectSede");
+  const selectCohorte = document.getElementById("selectCohorte");
+  const selectCohort = document.getElementById("selectCohort");
+
+  if (selectSede) {
+    selectSede.innerHTML = "";
+    const opcionInicialSede = document.createElement("option");
+    opcionInicialSede.value = "";
+    opcionInicialSede.textContent = "-- Seleccione sede --";
+    selectSede.appendChild(opcionInicialSede);
+  }
+
+  if (selectCohorte) {
+    selectCohorte.innerHTML = "";
+    const opcionInicialCohorte = document.createElement("option");
+    opcionInicialCohorte.value = "";
+    opcionInicialCohorte.textContent = "-- Seleccione cohorte --";
+    opcionInicialCohorte.disabled = true;
+    opcionInicialCohorte.selected = true;
+    selectCohorte.appendChild(opcionInicialCohorte);
+  }
+
+  if (selectCohort) {
+    selectCohort.innerHTML = "";
+    const opcionInicialCohort = document.createElement("option");
+    opcionInicialCohort.value = "";
+    opcionInicialCohort.textContent = "-- Seleccione cohorte --";
+    opcionInicialCohort.disabled = true;
+    opcionInicialCohort.selected = true;
+    selectCohort.appendChild(opcionInicialCohort);
+  }
+
+  const btnVerReporte = document.getElementById("btnVerReporte");
+  if (btnVerReporte) {
+    btnVerReporte.disabled = true;
+    btnVerReporte.style.display = "inline-block";
+    btnVerReporte.style.pointerEvents = "auto";
+  }
+
+  cargarSedes();               // ← recarga sedes
+  cargarCohortesParaReporte(); // ← recarga cohortes y reactiva el botón
+}
+
+
+function cerrarReporteYVolverAdmin() {
+  document.getElementById("bloqueReporte").style.display = "none";
+  document.getElementById("seccionAdmin").style.display = "block";
+}
+
+function abrirModalClave() {
+  document.getElementById("modalClave").style.display = "flex";
+  document.getElementById("formClave").style.display = "block";
+  document.getElementById("mensajeClave").style.display = "none";
+}
+
+function cerrarModalClave() {
+  document.getElementById("modalClave").style.display = "none";
+  document.getElementById("claveActual").value = "";
+  document.getElementById("nuevaClave").value = "";
+  document.getElementById("formClave").style.display = "block";
+  document.getElementById("mensajeClave").style.display = "none";
+}
+
+function confirmarCambioClave() {
+  const nombre = document.getElementById("nombreFacilitador")?.textContent?.trim();
+  const claveActual = document.getElementById("claveActual").value.trim();
+  const nuevaClave = document.getElementById("nuevaClave").value.trim();
+
+  if (!nombre || !claveActual || !nuevaClave) {
+    alert("⚠️ Debes completar todos los campos.");
+    return;
+  }
+
+  if (nuevaClave.length < 3) {
+    alert("⚠️ La nueva contraseña debe tener al menos 3 caracteres.");
+    return;
+  }
+
+  google.script.run.withSuccessHandler(function(respuesta) {
+    document.getElementById("formClave").style.display = "none";
+    document.getElementById("mensajeClave").style.display = "block";
+    document.getElementById("textoMensaje").textContent = respuesta;
+  }).validarYActualizarClave(nombre, claveActual, nuevaClave);
+}
+
+
+
+   const form = document.getElementById("form-registro");
+
+   document.getElementById("form-registro").addEventListener("submit", function (e) {
+  e.preventDefault();
+
+  const form = e.target;
+  const cedula = form.cedula.value.trim();
+  const nombre = form.nombre.value.trim();
+  const fecha = form["fecha-nacimiento"].value;
+  const sexo = form.sexo.value;
+  const correo = form.correo.value.trim();
+  const telefono = form.telefono.value.trim();
+  const direccion = form.direccion.value.trim();
+  const iglesia = form.iglesia.value.trim();
+  const sede = form.sede1.value;
+
+  // 🔍 Validación local de cédula
+  if (!cedula || !/^\d{6,8}$/.test(cedula)) {
+    mostrarMensaje("Cédula inválida", "Debe tener entre 6 y 8 dígitos numéricos.", "#F8D7DA", "#721C24");
+    return;
+  }
+
+  // 🔎 Verificación institucional
+  google.script.run
+    .withSuccessHandler(function (respuesta) {
+      if (respuesta.estado === "registrado") {
+        mostrarMensaje("Participante ya registrado", `La cédula '${cedula}' ya está registrada.`, "#FFF3CD", "#856404");
+      } else if (respuesta.estado === "error") {
+        mostrarMensaje("Error al validar", respuesta.mensaje, "#F8D7DA", "#721C24");
+      } else {
+        // 📝 Registro limpio
+        google.script.run
+          .withSuccessHandler(function (registro) {
+            if (registro.estado === "registrado") {
+    const saludo = sexo === "F" ? "La participante" : "El participante";
+  const verbo = sexo === "F" ? "registrada" : "registrado";
+
+  mostrarMensaje(
+    "Registro exitoso",
+    `${saludo} '${nombre}' ha sido ${verbo} satisfactoriamente.`,
+    "#E6F7E6",
+    "#2E7D32"
+  );
+  form.reset();
+
+
+
+            } else {
+               mostrarMensaje(
+    "Registro rechazado",
+    `Participante con la cédula de identidad ${cedula} ya está registrado.`,
+    "#FFF3CD",
+    "#856404"
+  );
+
+            }
+          })
+          .withFailureHandler(function (error) {
+            mostrarMensaje("Error al registrar", error.message, "#F8D7DA", "#721C24");
+          })
+          .registrarParticipante(nombre, cedula, fecha, sexo, correo, telefono, direccion, iglesia, sede);
+      }
+    })
+    .withFailureHandler(function (error) {
+      mostrarMensaje("Error al validar", error.message, "#F8D7DA", "#721C24");
+    })
+    .validarCedula(cedula);
+});
+
+      function mostrarMensaje(titulo, texto, fondo, colorTexto) {
+        const mensaje = document.getElementById("mensaje-registro");
+        const mensajeTitulo = document.getElementById("mensaje-titulo");
+        const mensajeTexto = document.getElementById("mensaje-texto");
+
+        mensaje.style.backgroundColor = fondo;
+        mensaje.style.color = colorTexto;
+        mensaje.style.display = "block";
+        mensajeTitulo.textContent = titulo;
+        mensajeTexto.textContent = texto;
+      }
+
+      
+
+      document.getElementById('fecha-nacimiento').addEventListener('change', function () {
+        const fechaNacimiento = new Date(this.value);
+        const hoy = new Date();
+        const edadMinima = new Date();
+        edadMinima.setFullYear(hoy.getFullYear() - 11);
+
+        const mensaje = document.getElementById('error-edad');
+        if (fechaNacimiento > edadMinima) {
+          mensaje.style.display = 'inline';
+          this.setCustomValidity('Debe tener al menos 11 años.');
+        } else {
+          mensaje.style.display = 'none';
+          this.setCustomValidity('');
+        }
+      });
+function cerrarMensaje() {
+  const mensaje = document.getElementById("mensaje-registro");
+  const mensajeTitulo = document.getElementById("mensaje-titulo");
+  const mensajeTexto = document.getElementById("mensaje-texto");
+
+  // Oculta el bloque visual
+  mensaje.style.display = "none";
+
+  // Limpieza de contenido textual
+  mensajeTitulo.textContent = "";
+  mensajeTexto.textContent = "";
+
+  // Limpieza de estilos dinámicos si se usaron
+  mensaje.style.backgroundColor = "";
+  mensaje.style.color = "";
+}
+
+let datosCargados = null; // Variable global para modificar luego
+
+
+
+  
+
+
+function consultarCedula() {
+  const sel = document.getElementById("participante");
+  const cedula = sel.selectedOptions[0]?.getAttribute("data-cedula") || "";
+  document.getElementById("cedulaMostrada").textContent = cedula;
+}
+
+
+function consultarOtroParticipante() {
+  console.log("👤 Reiniciando para consultar otro participante");
+
+  // Limpia campo de cédula
+  const cedula = document.getElementById("cedulaParticipante");
+  if (cedula) cedula.value = "";
+
+  // Limpia nombre verificado
+  const nombre = document.getElementById("nombreVerificado");
+  if (nombre) nombre.textContent = "";
+
+  // Oculta selector de módulo y limpia selección
+  const selector = document.getElementById("moduloSelector");
+  if (selector) selector.style.display = "none";
+
+  const modulo = document.getElementById("moduloElegido");
+  if (modulo) modulo.value = "";
+
+  // Limpia tabla de notas
+  const tabla = document.getElementById("tablaNotas1");
+  if (tabla) tabla.innerHTML = "";
+
+  // Asegura que el bloque participante esté visible
+  const bloque = document.getElementById("bloqueParticipante");
+  if (bloque) bloque.style.display = "block";
+
+  // Opcional: enfocar el campo de cédula
+  cedula?.focus();
+
+  console.log("✅ Listo para nueva consulta");
+}
+   function regresarPantalla() {
+  console.log("↩️ Ejecutando regresarPantalla()");
+
+  // Muestra pantalla de bienvenida
+  const bienvenida = document.getElementById("pantallaBienvenida");
+  if (bienvenida) {
+    bienvenida.style.display = "flex";
+    bienvenida.style.zIndex = "2";
+    bienvenida.style.pointerEvents = "auto";
+  }
+
+  // Reenvía la capa azul al fondo
+  const capaFondo = document.getElementById("capaFondoAzul");
+  if (capaFondo) {
+    capaFondo.style.zIndex = "-1";
+    capaFondo.style.pointerEvents = "none";
+    capaFondo.style.opacity = "0.7";
+  }
+
+ const nombre = document.getElementById("nombreVerificado");
+  if (nombre) nombre.textContent = "";
+
+
+
+  // Oculta secciones activas
+  const acceso = document.getElementById("bloqueAcceso");
+  if (acceso) acceso.style.display = "none";
+
+const accesoParticipante = document.getElementById("registro-participantes");
+  if (accesoParticipante) accesoParticipante.style.display = "none";
+
+  const visual = document.getElementById("bloqueVisualInstitucional");
+  if (visual) visual.style.display = "none";
+
+  const participante = document.getElementById("bloqueParticipante");
+  if (participante) participante.style.display = "none";
+
+  // 🔒 Oculta campo de código sin eliminarlo
+  const campoCodigo = document.getElementById("campoCodigo");
+  if (campoCodigo) {
+    campoCodigo.style.display = "none"; // ← solo se oculta, no se borra
+    campoCodigo.style.visibility = "hidden"; // ← opcional para reforzar
+    campoCodigo.style.pointerEvents = "none"; // ← evita interacción accidental
+  }
+
+  // 🔄 Limpia input pero no lo elimina
+  const inputCodigo = document.getElementById("codigoFacilitador");
+  if (inputCodigo) {
+    inputCodigo.value = "";
+    inputCodigo.style.visibility = "visible"; // ← mantiene visible cuando se reactive
+    inputCodigo.style.pointerEvents = "auto";
+  }
+  const botonFE = document.getElementById("botonProyectoFE");
+if (botonFE) {
+  botonFE.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+  // Limpia mensaje de error si quedó visible
+  const mensaje = document.getElementById("mensajeError");
+  if (mensaje) mensaje.textContent = "";
+
+  // Limpia tabla si quedó activa
+  const tabla = document.getElementById("tablaNotas1");
+  if (tabla) tabla.innerHTML = "";
+
+  const inscripcionesCerradas = document.getElementById("seccionInscripcionesCerradas"); seccionInscripcionesCerradas
+  if (inscripcionesCerradas) inscripcionesCerradas.style.display = "none";
+
+  console.log("✅ Regreso completado sin eliminar campo de código");
+}
+function buscarModulos() {
+  const cedula = document.getElementById("cedulaParticipante").value.trim();
+  if (!cedula) return mostrarModalMensaje(
+  "⚠️ Cédula requerida",
+  "Por favor ingrese su número de cédula para continuar.",
+  "advertencia"
+);
+
+
+  google.script.run.withSuccessHandler(function(respuesta) {
+    const nombreDiv = document.getElementById("nombreVerificado");
+    const selector = document.getElementById("moduloElegido");
+    const contenedorSelector = document.getElementById("moduloSelector");
+
+    nombreDiv.textContent = respuesta.nombre ? "👤 " + respuesta.nombre : "Participante no encontrado";
+    selector.innerHTML = '<option value="">-- Seleccione un módulo --</option>';
+
+    const modulosClave = [
+      "MODULO I <Evangelismo>",
+      "MODULO II <Oratoria>",
+      "MODULO III <Capacitación Evangelística>",
+      "MODULO IV <Capacitación Vocal y Musical>"
+    ];
+
+    let tieneModulosClave = false;
+
+    respuesta.modulos.forEach(modulo => {
+      const opt = document.createElement("option");
+      opt.value = modulo;
+      opt.textContent = modulo;
+      selector.appendChild(opt);
+
+      if (modulosClave.includes(modulo)) {
+        tieneModulosClave = true;
+      }
+    });
+
+    if (tieneModulosClave) {
+      const optTodos = document.createElement("option");
+      optTodos.value = "__TODOS__";
+      optTodos.textContent = "✅ Todos los módulos aprobados";
+      selector.appendChild(optTodos);
+    }
+
+    contenedorSelector.style.display = respuesta.modulos.length ? "block" : "none";
+
+    // 🧹 Limpieza visual al cambiar módulo seleccionado
+    selector.addEventListener("change", function () {
+      const contenedorNotas = document.getElementById("tablaNotas1");
+      if (contenedorNotas) {
+        contenedorNotas.innerHTML = ""; // Limpia la tabla anterior
+      }
+    });
+  }).buscarModulosPorCedula(cedula);
+}
+
+function mostrarNotas() {
+  console.log("✅ mostrarNotas() ejecutada");
+
+  const cedula = document.getElementById("cedulaParticipante").value.trim();
+  const modulo = document.getElementById("moduloElegido").value;
+  const contenedor = document.getElementById("tablaNotas1");
+
+  if (!contenedor) {
+    alert("❌ Contenedor no encontrado");
+    return;
+  }
+
+  contenedor.innerHTML = `
+    <div style="font-size: 18px; color: #555; padding: 6px;">
+      ⏳ Cargando datos, por favor espere...
+    </div>
+  `;
+
+  if (!cedula || !modulo) {
+    contenedor.innerHTML = `
+      <div style="color: red; font-weight: bold; font-size: 13px;">
+        ⚠️ Por favor complete ambos campos antes de continuar.
+      </div>
+    `;
+    return;
+  }
+
+  google.script.run.withSuccessHandler(function (respuesta) {
+    if (!respuesta || respuesta.length === 0) {
+      contenedor.innerHTML = `
+        <div style="color: orange; font-weight: bold; font-size: 13px;">
+          ⚠️ No se encontraron notas para ${cedula} en ${modulo}.
+        </div>
+      `;
+      return;
+    }
+
+    let tablaHTML = "";
+    const modulos = Array.isArray(respuesta) ? respuesta : [respuesta];
+
+    // 🧭 Extraer cohorte desde la primera fila (asumiendo que todas comparten el mismo)
+    const cohorte = modulos[0]?.cohorte || "—";
+    if (cohorte && cohorte !== "—") {
+      tablaHTML += `
+        <div style="text-align: left; font-size: 15px; font-weight: bold; padding: 6px; background-color: #e8f0fe; color: #1a73e8; margin-bottom: 8px;">
+          📚 Cohorte: ${cohorte}
+        </div>
+      `;
+    }
+
+    // 🔁 Generar tabla por cada módulo
+    modulos.forEach(fila => {
+      const notas = fila.notas || [];
+      const facilitador = limpiarHTML(fila.facilitador || "—");
+
+      const nombresFemeninos = [
+        "Jenifer", "Saraí", "Rosangela", "Oriana", "Katerine",
+        "Betzabeth", "Sthefanye"
+      ];
+      const esFemenino = nombresFemeninos.some(nombre =>
+        facilitador.toLowerCase().includes(nombre.toLowerCase())
+      );
+      const etiquetaGenero = esFemenino ? "Facilitadora" : "Facilitador";
+
+      let promedio = "—";
+      if (notas.length >= 3) {
+        const suma = notas.reduce((acc, val) => acc + val, 0);
+        promedio = (suma / notas.length).toFixed(2);
+      }
+
+      tablaHTML += `
+        <table style="border-collapse: collapse; width: 100%; font-size: 13px; margin-bottom: 20px;">
+          <thead>
+            <tr>
+              <th colspan="${notas.length + 2}" style="text-align: left; font-weight: bold; padding: 6px; background-color: #f9f9f9;">
+                ${etiquetaGenero}: ${facilitador}
+              </th>
+            </tr>
+            <tr style="background-color: #f0f0f0;">
+              <th style="border: 1px solid #ccc; padding: 6px;">Módulo</th>
+      `;
+
+      for (let i = 0; i < notas.length; i++) {
+        tablaHTML += `<th style="border: 1px solid #ccc; padding: 6px;">Nota ${i + 1}</th>`;
+      }
+
+      tablaHTML += `
+              <th style="border: 1px solid #ccc; padding: 6px;">Promedio</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="border: 1px solid #ccc; padding: 6px;">${fila.modulo}</td>
+      `;
+
+      notas.forEach(n => {
+        tablaHTML += `<td style="border: 1px solid #ccc; padding: 6px;">${n}</td>`;
+      });
+
+      tablaHTML += `
+              <td style="border: 1px solid #ccc; padding: 6px;">${promedio}</td>
+            </tr>
+          </tbody>
+        </table>
+      `;
+    });
+
+    contenedor.innerHTML = tablaHTML;
+  }).withFailureHandler(function (error) {
+    console.error("❌ Error en la llamada:", error);
+    contenedor.innerHTML = `
+      <div style="color: red; font-weight: bold; font-size: 13px;">
+        ❌ Error al obtener las notas. Intente nuevamente.
+      </div>
+    `;
+  }).obtenerNotasPorModulo(cedula, modulo);
+}
+function limpiarHTML(texto) {
+  if (!texto) return "—";
+  return texto
+    .toString()
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+
+    window.addEventListener("DOMContentLoaded", function () {
+  const btnEntrar = document.getElementById("btnEntrar");
+  const pantallaBienvenida = document.getElementById("pantallaBienvenida");
+  const bloqueAcceso = document.getElementById("bloqueAcceso");
+//  const formregistro = document.getElementById("form-registro");
+  const registro = document.getElementById("registro-participantes");
+ bloqueAcceso.style.display = "none";
+bloqueVisualInstitucional.style.display="none"
+//formregistro.style.display="none"
+registro.style.display="none"
+  btnEntrar.addEventListener("click", function () {
+    pantallaBienvenida.style.display = "none";
+    bloqueAcceso.style.display = "block";
+    bloqueVisualInstitucional.style.display="block"
+  });
+});
+    function mostrarSesionActiva() {
+  
+  const modulo = document.getElementById("modulo").value;
+
+  document.getElementById("nombreModulo").textContent = modulo ? `— ${modulo}` : "";
+  document.getElementById("mensajeSesion").style.display = "block";
+}
+const guiasPDF = {
+  "MODULO I <Evangelismo>": "https://drive.google.com/file/d/1HFI-jnqcfs0ToCTIwoUCi2OAowx6ue09/view?usp=drive_link",
+  "MODULO II <Oratoria>": "https://drive.google.com/file/d/1Jg9EWcgjC2dC9koguNDwX5RpM-FcMyEB/view?usp=drive_link",
+  "MODULO III <Capacitación Evangelística>": "https://drive.google.com/file/d/1Stycsd71dN40aEIvHrvuS5b3KZlRN8Ds/view?usp=drive_link",
+  "MODULO IV <Capacitación Vocal y Musical>": "https://drive.google.com/file/d/1yYkv8TCFDVwuuwYBWqyXOfH0ab3zRrIG/view?usp=drive_link"
+};
+     const mapaModulos = {
+  "MODULO I <Evangelismo>": "descripcionModuloI",
+  "MODULO II <Oratoria>": "descripcionModuloII",
+  "MODULO III <Capacitación Evangelística>": "descripcionModuloIII",
+  "MODULO IV <Capacitación Vocal y Musical>": "descripcionModuloIV"
+};
+
+function mostrarGuiaPDF() {
+  const modulo = document.getElementById("modulo").value;
+  const enlace = guiasPDF[modulo];
+
+  // Condición exacta para ocultar si es el módulo restringido
+  if (modulo === "TALLER COMPLEMENTARIO <Homilética y Hermenéutica>") {
+    document.getElementById("contenedorGuiaPDF").style.display = "none";
+    return; // No continúa aunque haya enlace
+  }
+
+  // Mostrar solo si hay enlace y no es el módulo restringido
+  if (enlace) {
+    document.getElementById("enlaceGuiaPDF").href = enlace;
+    document.getElementById("contenedorGuiaPDF").style.display = "block";
+  } else {
+    document.getElementById("contenedorGuiaPDF").style.display = "none";
+  }
+}
+
+function mostrarBotonDescripcion() {
+  const modulo = document.getElementById("modulo").value;
+  if (!modulo || !mapaModulos[modulo]) return;
+
+  const contenedor = document.getElementById("contenedorBotonDescripcion");
+  contenedor.innerHTML = "";
+
+  const boton = document.createElement("button");
+  boton.textContent = "Ver descripción del módulo";
+  boton.onclick = function() {
+    cargarDescripcion(mapaModulos[modulo]);
+  };
+
+  contenedor.appendChild(boton);
+}
+
+function cargarDescripcion(nombreArchivo) {
+  // Oculta secciones previas
+  document.getElementById("bloqueNotas").style.display = "none";
+  document.getElementById("seccionAdmin").style.display = "none";
+  document.getElementById("mensajeSesion").style.display = "none";
+  document.getElementById("contenedorBotones").style.display = "none";
+  document.getElementById("bloqueBotones").style.display = "none";
+
+  const btnAdmin = document.getElementById("btnAdmin");
+  if (btnAdmin) btnAdmin.style.display = "none";
+
+  // Oculta el botón hasta que se cargue la descripción
+  document.getElementById("btnDescripcion").style.display = "none";
+
+  // Carga la descripción desde el servidor
+  google.script.run.withSuccessHandler(function(html) {
+    // Inserta el contenido
+    document.getElementById("contenidoDescripcion").innerHTML = html;
+
+    // Muestra la sección y el botón una vez que el contenido está listo
+    document.getElementById("seccionDescripcion").style.display = "block";
+    document.getElementById("btnDescripcion").style.display = "";
+  }).obtenerUnidadHTML(nombreArchivo);
+}
+function cerrarDescripcion() {
+  // Oculta la descripción y vuelve a la sección principal
+  document.getElementById("seccionDescripcion").style.display = "none";
+  document.getElementById("contenidoDescripcion").innerHTML = "";
+  document.getElementById("bloqueNotas").style.display = "none";
+  document.getElementById("bloqueBotones").style.display = "block";
+    document.getElementById('contenedorBotones').style.display = 'block';
+ document.getElementById("seccionAdmin").style.display = "block";
+ document.getElementById("mensajeSesion").style.display = "block";
+  document.getElementById("btnDescripcion").style.display = "none";
+  // Mostrar botón de administración si el nombre está autorizado
+  /* const btnAdmin = document.getElementById("btnAdmin");
+  const nombre = document.getElementById("nombreFacilitador").textContent.trim();
+
+  const nombresAutorizados = [
+    "David Ruiz",
+    "Betzabeth Gutiérrez",
+    "Javier Asuaje",
+    "Sthefanye Aguiar","Angel Rafael Montilla", "Jenifer Mendoza", "Luis Meléndez",
+  "Saraí Cuero", "Rosangela Cuero", "Oriana Catarí",
+  "Katerine Perozo", "Ramón Perozo"
+
+  ];
+
+  if (btnAdmin) {
+    btnAdmin.style.display = nombresAutorizados.includes(nombre) ? "inline-block" : "none";
+  }*/
+
+}
+
+document.getElementById("btnCronogramas").onclick = function() {
+  document.getElementById("bloqueAcceso").style.display = "none";
+  document.getElementById("seccionCronograma").style.display = "block";
+ document.getElementById("tituloAcceso").style.display = "none";
+ document.getElementById("subtituloAcceso").style.display = "none";
+  const tbody = document.getElementById("tbodyCronogramas");
+  tbody.innerHTML = "<tr><td colspan='5'>Cargando…</td></tr>";
+
+  google.script.run.withSuccessHandler(function(registros) {
+    tbody.innerHTML = "";
+    registros.forEach(r => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td title="${r.facilitador}">${r.facilitador}</td>
+        <td title="${r.moduloCorto}">${r.moduloCorto}</td>
+        <td title="${r.sede}">${r.sede}</td>
+        <td>${r.inicio}</td>
+        <td>${r.fin}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }).withFailureHandler(function(err) {
+    tbody.innerHTML = "<tr><td colspan='5'>Error al cargar cronograma</td></tr>";
+    console.error(err);
+  }).getCronograma();
+};
+
+document.getElementById("cerrarCronograma").onclick = function() {
+  document.getElementById("seccionCronograma").style.display = "none";
+  document.getElementById("bloqueAcceso").style.display = "block";
+   document.getElementById("tituloAcceso").style.display = "block";
+ document.getElementById("subtituloAcceso").style.display = "block";
+};
+
+
+
+let participanteSeleccionado = "";
+
+function verificarNotasExistentes() {
+  const sel = document.getElementById("participante");
+  const index = parseInt(sel.value);
+
+  // 🧩 Validación directa
+  if (isNaN(index) || !participantesCargados[index]) return;
+
+  const participante = participantesCargados[index].nombre;
+  const cedula = participantesCargados[index].cedula;
+  const modulo = document.getElementById("modulo").value;
+  const sede = document.getElementById("sede").value;
+
+  // 🔒 Protección contra campos vacíos
+  if (!participante || !modulo || !sede) return;
+
+  // 🧠 Trazabilidad visual
+  document.getElementById("cedulaMostrada").textContent = cedula;
+
+  // 🛰️ Verificación en hoja
+  google.script.run.withSuccessHandler(function(respuesta) {
+    if (respuesta === "duplicado") {
+      document.getElementById("modalDuplicado").style.display = "block";
+    }
+  }).verificarNotasEnHoja(participante, modulo, sede);
+}
+
+function aceptarModificarNotas() {
+  document.getElementById("modalDuplicado").style.display = "none";
+
+  if (indiceSeleccionado !== null) {
+    document.getElementById("participante").value = indiceSeleccionado.toString();
+    consultarCedula(); // 🔁 reafirma visualmente la cédula
+  }
+}
+function cancelarModificarNotas() {
+  document.getElementById("modalDuplicado").style.display = "none";
+  document.getElementById("participante").value = "";
+ // limpiarCamposNotas();
+  limpiarNotas();
+}
+
+function limpiarCamposNotas() {
+  const campos = ["nota1", "nota2", "nota3", "nota4", "nota5", "Asistencia","cedulaMostrada"];
+  campos.forEach(id => {
+    const campo = document.getElementById(id);
+    if (campo) campo.value = "";
+  });
+}
+
+function abrirSeccionReporteGeneral() {
+  const sede = document.getElementById("sede")?.value;
+
+  if (!sede || sede.trim() === "") {
+    alert("⚠️ Primero debes seleccionar una sede para habilitar el reporte.");
+    return;
+  }
+
+  document.getElementById("bloqueReporte").style.display = "block";
+  document.getElementById("mensajeSesion").style.display = "none";
+  document.getElementById("tablaReporteNotas").innerHTML = "";
+
+  document.getElementById("seccionAdmin").style.display = "none";
+  document.getElementById("contenedorGuiaPDF").style.display = "none";
+  document.getElementById("contenedorBotones").style.display = "none";
+
+  const btn = document.getElementById("btnVerReporte");
+  if (btn) {
+    btn.disabled = true;
+    btn.style.display = "inline-block";
+    btn.style.pointerEvents = "auto";
+  }
+
+  cargarCohortesParaReporte();
+}
+
+function mostrarReporteNotas() {
+  const modulo = document.getElementById("modulo").value;
+  const sede = document.getElementById("sede").value;
+  const cohorte = document.getElementById("selectCohorte").value;
+
+  if (!modulo || !sede || !cohorte || cohorte === "") {
+    alert("⚠️ Debes seleccionar módulo y cohorte antes de ver el reporte.");
+
+    const btn = document.getElementById("btnVerReporte");
+    if (btn) {
+      btn.disabled = false;
+      btn.style.display = "inline-block";
+      btn.style.pointerEvents = "auto";
+    }
+
+    return;
+  }
+
+  document.getElementById("bloqueReporte").style.display = "block";
+  document.getElementById("tablaReporteNotas").innerHTML = "⏳ Cargando reporte...";
+  document.getElementById("mensajeSesion").style.display = "none";
+
+  document.getElementById("seccionAdmin").style.display = "none";
+  document.getElementById("contenedorGuiaPDF").style.display = "none";
+  document.getElementById("contenedorBotones").style.display = "none";
+
+  const nombre = document.getElementById("facilitador")?.value || "Facilitador no identificado";
+  document.getElementById("nombreFacilitador").textContent = nombre;
+
+  google.script.run.withSuccessHandler(function(registros) {
+    if (!registros || registros.length === 0) {
+      document.getElementById("tablaReporteNotas").innerHTML = `
+        <div style="background:#FFF3CD; color:#856404; padding:16px; border-radius:8px; text-align:center; font-weight:bold;">
+          ⚠️ No existen notas registradas en este módulo.
+        </div>
+      `;
+      return;
+    }
+
+    registros.sort((a, b) => a[0].localeCompare(b[0]));
+
+    let mostrarNota3 = false;
+    let mostrarNota4 = false;
+    let mostrarNota5 = false;
+
+    registros.forEach(r => {
+      const notasRaw = r.slice(1);
+      const n3 = parseFloat(notasRaw[2]?.toString().trim());
+      const n4 = parseFloat(notasRaw[3]?.toString().trim());
+      const n5 = parseFloat(notasRaw[4]?.toString().trim());
+
+      if (!isNaN(n3)) mostrarNota3 = true;
+      if (!isNaN(n4)) mostrarNota4 = true;
+      if (!isNaN(n5)) mostrarNota5 = true;
+    });
+
+    const titulo = `
+      <div style='margin-bottom:10px; font-weight:bold; font-size:16px; text-align:center; color:#003366;'>
+        NOTAS REGISTRADAS<br>
+        ${modulo} - ${sede} / Cohorte ${cohorte}
+      </div>
+    `;
+
+    const filas = registros.map(r => {
+      const p = r[0];
+      const notasRaw = r.slice(1);
+      const notas = notasRaw.map(v => parseFloat(v) || null);
+
+      let notasFiltradas = [notas[0], notas[1]];
+      if (mostrarNota3) notasFiltradas.push(notas[2]);
+      if (mostrarNota4) notasFiltradas.push(notas[3]);
+      if (mostrarNota5) notasFiltradas.push(notas[4]);
+
+      const notasValidas = notasFiltradas.filter(n => typeof n === "number");
+      if (notasValidas.length === 0) return "";
+
+      const promedio = (notasValidas.reduce((a, b) => a + b, 0) / notasValidas.length).toFixed(2);
+
+      return `
+        <tr style='background-color:#ffffff; border-bottom:1px solid #ccc;'>
+          <td>${p}</td>
+          <td>${notas[0] ?? "-"}</td>
+          <td>${notas[1] ?? "-"}</td>
+          ${mostrarNota3 ? `<td>${notas[2] ?? "-"}</td>` : ""}
+          ${mostrarNota4 ? `<td>${notas[3] ?? "-"}</td>` : ""}
+          ${mostrarNota5 ? `<td>${notas[4] ?? "-"}</td>` : ""}
+          <td><strong>${promedio}</strong></td>
+        </tr>
+      `;
+    }).filter(row => row !== "").join("");
+
+    if (filas === "") {
+      document.getElementById("tablaReporteNotas").innerHTML = `
+        <div style="background:#FFF3CD; color:#856404; padding:16px; border-radius:8px; text-align:center; font-weight:bold;">
+          ⚠️ No hay participantes con notas registradas.
+        </div>
+      `;
+      return;
+    }
+
+    const tabla = `
+      <table border='1' style='width:100%; border-collapse:collapse; text-align:center; background-color:#f9f9f9; font-family:Arial, sans-serif; font-size:12px;'>
+        <thead style='background-color:#003366; color:#ffffff;'>
+          <tr>
+            <th>Participante</th>
+            <th>Nota 1</th>
+            <th>Nota 2</th>
+            ${mostrarNota3 ? "<th>Nota 3</th>" : ""}
+            ${mostrarNota4 ? "<th>Nota 4</th>" : ""}
+            ${mostrarNota5 ? "<th>Nota 5</th>" : ""}
+            <th>Promedio</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${filas}
+        </tbody>
+      </table>
+    `;
+
+    document.getElementById("tituloNotas").style.display = "none";
+    document.getElementById("subtituloNotas").style.display = "none";
+    document.getElementById("tablaReporteNotas").innerHTML = titulo + tabla;
+  }).obtenerReporteNotas(modulo, sede, cohorte);
+}
+ document.addEventListener("DOMContentLoaded", function () {
+  consultarNotas();
+
+  const campoNota3 = document.getElementById("nota3");
+  let nota3Modificada = false;
+
+  if (campoNota3) {
+    campoNota3.addEventListener("input", function () {
+      nota3Modificada = true;
+    });
+
+    campoNota3.addEventListener("keyup", function (e) {
+      console.log("Tecla en nota3:", e.key, "Modificada:", nota3Modificada);
+      if (e.key === "Enter" && !e.repeat && nota3Modificada) {
+        const moduloActual = document.getElementById("modulo")?.value?.trim();
+
+        // Ejecutar guardarNotas SOLO si estamos en MODULO I, III o IV
+        const modulosValidos = [
+          "MODULO I <Evangelismo>",
+          "MODULO III <Capacitacion Evangelística>",
+          "MODULO IV <Capacitacion Vocal y Musical>"
+        ];
+
+        if (modulosValidos.includes(moduloActual)) {
+          guardarNotas();
+          nota3Modificada = false;
+        } else {
+          console.log("Nota3 modificada pero el módulo requiere más notas:", moduloActual);
+        }
+      }
+    });
+  }
+});
+
+
+function volverAlRegistro() {
+  document.getElementById("bloqueReporte").style.display = "none";
+  document.getElementById("bloqueNotas").style.display = "block";
+  document.getElementById("bloqueVisualInstitucional").scrollIntoView({ behavior: "smooth", block: "start" });
+  document.getElementById("nombreModulo").style.display = "block";
+  document.getElementById("tituloNotas").style.display = "block";
+  document.getElementById("tituloAdmin").style.display = "none";
+  document.getElementById("subtituloNotas").style.display = "block";
+  document.getElementById('contenedorBotones').style.display = 'none';
+  document.getElementById("seccionAdmin").style.display = "none";
+   document.getElementById("tablaResumenPorSede").style.display = "none";
+     
+
+  const modulo = document.getElementById("modulo").value;
+  const esTallerHomiletica = modulo === "TALLER COMPLEMENTARIO <Homilética y Hermenéutica>";
+
+  if (!esTallerHomiletica) {
+    document.getElementById("contenedorGuiaPDF").style.display = "none";
+  } else {
+    document.getElementById("contenedorGuiaPDF").style.display = "none";
+  }
+
+  // 🔒 Mostrar btnAdmin solo si el nombre está autorizado
+  const botonAdmin = document.getElementById("btnAdmin");
+  const nombre = document.getElementById("nombreFacilitador").textContent.trim();
+
+  const nombresAutorizados = [
+    "David Ruiz",
+    "Betzabeth Gutiérrez",
+    "Javier Asuaje",
+    "Sthefanye Aguiar","Angel Rafael Montilla", "Jenifer Mendoza", "Luis Meléndez",
+  "Saraí Cuero", "Rosangela Cuero", "Oriana Catarí",
+  "Katerine Perozo", "Ramón Perozo"
+
+  ];
+
+  const mostrarBoton = nombresAutorizados.includes(nombre);
+  botonAdmin.style.display = mostrarBoton ? "inline-block" : "none";
+}
+
+
+    function toggleClave() {
+  const campo = document.getElementById("clave");
+  campo.type = campo.type === "password" ? "text" : "password";
+    document.getElementById("tituloNotas").style.display = "block";
+  document.getElementById("subtituloNotas").style.display = "block";
+}
+
+
+    function mostrarBloqueAcceso() {
+      // Mostrar títulos institucionales del acceso
+          const mensaje = document.getElementById("cargandoAcceso");  // Muestra el mensaje de carga
+          
+    mensaje.style.display = "block";
+ 
+
+document.getElementById("mensajeSesion").style.display = "none";
+  // Ocultar los del bloque de notas
+  document.getElementById("tituloNotas").style.display = "none";
+  document.getElementById("subtituloNotas").style.display = "none";
+    document.getElementById("bloqueNotas").style.display = "none";    // Oculta el bloque de notas
+
+     // Espera 2 segundos, luego muestra acceso y oculta el mensaje
+    setTimeout(() => {
+      mensaje.style.display = "none";
+      document.getElementById("bloqueAcceso").style.display = "block";
+      // ✅ Títulos del acceso aparecen junto al bloque
+    document.getElementById("tituloAcceso").style.display = "block";
+    document.getElementById("subtituloAcceso").style.display = "block";
+document.getElementById("btnAcceder").disabled = false;
+     
+
+    }, 3000);
+limpiarAcceso()
+const encabezado = document.getElementById("encabezadoRol");
+if (encabezado) encabezado.remove();
+  }
+function simularCargaFormulario() {
+  document.getElementById("bloqueAcceso").style.display = "none";
+
+  const mensaje = document.getElementById("mensajeCargaFormulario");
+  mensaje.style.display = "block";
+  // Ocultamos títulos del acceso
+  document.getElementById("tituloAcceso").style.display = "none";
+  document.getElementById("subtituloAcceso").style.display = "none";
+
+    setTimeout(() => {
+    mensaje.style.display = "none";
+    document.getElementById("bloqueNotas").style.display = "block";
+    // Mostramos títulos del bloque de notas
+    document.getElementById("tituloNotas").style.display = "block";
+  document.getElementById("subtituloNotas").style.display = "block";
+    mostrarFormularioNotas();
+  }, 4000);
+  
+}
+
+
+const camposNotas = ["nota1", "nota2", "nota3", "nota4", "nota5"];
+const campoAsistencia = "Asistencia";
+
+// Validación para notas (1 a 20)
+camposNotas.forEach(id => {
+  const input = document.getElementById(id);
+  input.addEventListener("input", function () {
+    const valor = parseFloat(this.value);
+    if (valor > 20 || valor < 1) {
+      this.value = ""; // fuerza rango válido
+    }
+  });
+});
+
+// Validación para asistencia (0 a 8)
+const inputAsistencia = document.getElementById(campoAsistencia);
+inputAsistencia.addEventListener("input", function () {
+  const valor = parseFloat(this.value);
+  if (valor > 8 || valor < 0) {
+    this.value = ""; // fuerza rango válido
+  }
+});
+
+    let moduloAcceso = "", sedeAcceso = "", facilitadorAcceso = "";
+
+window.onload = function () {
+  const selSede = document.getElementById("sede");
+  const selModulo = document.getElementById("modulo");
+  const selFacilitador = document.getElementById("facilitador");
+
+  let contextoModuloActual = ""; // ← Control institucional
+
+  // Cargar sedes
+  google.script.run.withSuccessHandler(function(sedes) {
+    selSede.innerHTML = '<option value="">-- Seleccione una sede --</option>';
+    sedes.forEach(s => selSede.add(new Option(s, s)));
+  }).obtenerSedes();
+
+const selSede1 = document.getElementById("sede1");
+
+google.script.run.withSuccessHandler(function(sedes) {
+  selSede1.innerHTML = '<option value="">-- Seleccione una sede --</option>';
+  sedes.forEach(s => selSede1.add(new Option(s, s)));
+}).obtenerSedes();
+
+  // Al cambiar sede, cargar módulos
+  selSede.addEventListener("change", function () {
+    const sedeSeleccionada = selSede.value;
+
+    selModulo.innerHTML = '<option value="">-- Seleccione un módulo --</option>';
+    selFacilitador.innerHTML = '<option value="">-- Seleccione un facilitador --</option>';
+
+    if (sedeSeleccionada) {
+      google.script.run.withSuccessHandler(function(modulos) {
+        selModulo.innerHTML = '<option value="">-- Seleccione un módulo --</option>';
+
+        const modulosUnicos = [...new Set(modulos)];
+        modulosUnicos.forEach(m => selModulo.add(new Option(m, m)));
+      }).obtenerModulosPorSede(sedeSeleccionada);
+    }
+  });
+
+  // Al cambiar módulo, cargar facilitadores
+  selModulo.addEventListener("change", function () {
+    const modulo = selModulo.value;
+    const sede = selSede.value;
+
+    contextoModuloActual = modulo; // ← Guardar contexto actual
+    selFacilitador.innerHTML = "<option value=''>-- Seleccione un facilitador --</option>";
+
+    if (!modulo || !sede) return;
+
+    google.script.run.withSuccessHandler(function(lista) {
+      // 🔒 Validar que el módulo no haya cambiado mientras se esperaba la respuesta
+      if (modulo !== contextoModuloActual) return;
+
+      const facilitadoresUnicos = [...new Set(lista)];
+
+      if (facilitadoresUnicos.length === 0) {
+        selFacilitador.add(new Option("No hay facilitadores disponibles", ""));
+      } else {
+        facilitadoresUnicos.forEach(n => selFacilitador.add(new Option(n, n)));
+      }
+    }).obtenerFacilitadoresPor(modulo, sede);
+  });
+};
+
+   /*function actualizarFacilitadores() {
+      const modulo = document.getElementById("modulo").value;
+      const sede = document.getElementById("sede").value;
+      const selFac = document.getElementById("facilitador");
+      selFac.innerHTML = "<option value=''>-- Selecciona un facilitador --</option>";
+
+      if (!modulo || !sede) return;
+
+      google.script.run.withSuccessHandler(function(lista) {
+        lista.forEach(n => selFac.add(new Option(n, n)));
+      }).obtenerFacilitadoresPor(modulo, sede);
+    }*/
+
+    function validarAcceso() {
+  const botonAcceso = document.getElementById("btnAcceder");
+  const advertencia = document.getElementById("advertenciaClick");
+
+  // Si ya está desactivado, mostrar advertencia
+  if (botonAcceso.disabled) {
+    if (advertencia) {
+      advertencia.textContent = "⚠️ La acción ya está en proceso. Por favor, espera la validación institucional.";
+      advertencia.style.display = "block";
+      setTimeout(() => advertencia.style.display = "none", 4000);
+    }
+    return;
+  }
+
+  // Desactiva el botón temporalmente
+  botonAcceso.disabled = true;
+
+  const nombre = document.getElementById("facilitador").value;
+  const clave = document.getElementById("clave").value;
+
+  if (!nombre || !clave) {
+    mostrarModalMensaje("⚠️ Campos incompletos", "Por favor llena todos los campos antes de continuar.", "advertencia");
+
+    botonAcceso.disabled = false; // Reactiva si faltan datos
+    return;
+  }
+
+  google.script.run.withSuccessHandler(function(respuesta) {
+    if (respuesta.acceso === true) {
+      simularCargaFormulario();
+
+      const genero = respuesta.genero;
+      const prefijo = genero === "F" ? "¡Bienvenida" :
+                      genero === "M" ? "¡Bienvenido" : "¡Bienvenid@";
+
+      setTimeout(function() {
+        document.getElementById("tituloModal").innerText = `${prefijo}, ${nombre}!`;
+        document.getElementById("modalBienvenida").style.display = "flex";
+      }, 2000);
+    } else {
+      mostrarModalError();
+document.getElementById("bloqueNotas").style.display = "none";
+botonAcceso.disabled = false; // Reactiva si falló
+    }
+  }).validarFacilitador(nombre, clave);
+
+  document.getElementById("imagenCentral").style.display = "block";
+}
+    
+    function mostrarModalError() {
+  document.getElementById("modalError").style.display = "flex";
+}
+
+function cerrarModalError() {
+  document.getElementById("modalError").style.display = "none";
+}
+    
+    function cerrarModal() {
+  document.getElementById("modalBienvenida").style.display = "none";
+}
+
+function mostrarMensaje1(titulo, texto, tipo) {
+  const estilos = {
+    exitoso: ["#E6F7E6", "#2E7D32"],
+    advertencia: ["#FFF3CD", "#856404"],
+    error: ["#F8D7DA", "#721C24"]
+  };
+  const [fondo, color] = estilos[tipo] || estilos.error;
+
+  const mensaje = document.getElementById("mensaje-flotante");
+  mensaje.innerHTML = `
+    <div style="background:${fondo}; color:${color}; padding:12px; border-radius:8px; margin-top:10px; box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+      <strong>${titulo}</strong><br>${texto}
+    </div>
+  `;
+
+  setTimeout(() => mensaje.innerHTML = "", 3000);
+}
+    function mostrarFormularioNotas() {
+  mostrarGuiaPDF(); // 🔁 Muestra el ícono PDF según módulo
+
+
+//document.getElementById("seccionResumenPorSede").style.display = puedeVerResumen ? "block" : "none";
+
+  // 🔒 Control de acceso y visibilidad
+  document.getElementById("bloqueAcceso").style.display = "none";
+  document.getElementById("bloqueNotas").style.display = "block";
+  document.getElementById("mensajeSesion").style.display = "block";
+ document.getElementById("btnDescripcion").style.display = "none";
+ document.getElementById("contenedorGuiaPDF").style.display = "none"; 
+
+
+  // Captura del nombre desde el input
+const nombreFacilitador = document.getElementById("facilitador")?.value || "Facilitador no identificado";
+document.getElementById("nombreFacilitador").textContent = nombreFacilitador;
+
+// Listas por categoría
+const coordinadoras = ["Betzabeth Gutiérrez", "Sthefanye Aguiar"];
+const administrador = ["David Ruiz", "Javier Asuaje"];
+const facilitadoresAutorizados = [
+  "Angel Rafael Montilla", "Jenifer Mendoza", "Luis Meléndez",
+  "Saraí Cuero", "Rosangela Cuero", "Oriana Catarí",
+  "Katerine Perozo", "Ramón Perozo"
+];
+
+// Lista de nombres femeninos para detectar género
+const nombresFemeninos = [
+  "Jenifer", "Saraí", "Rosangela", "Oriana", "Katerine",
+  "Betzabeth", "Sthefanye"
+];
+
+// Validación compuesta
+const puedeVerAdmin = [...coordinadoras, ...administrador, ...facilitadoresAutorizados].includes(nombreFacilitador);
+
+if (puedeVerAdmin) {
+  // Mostrar botón administrativo
+  document.getElementById("btnAdmin").style.display = "block";
+
+  // Crear encabezado institucional
+  const encabezado = document.createElement("h4");
+  encabezado.id = "encabezadoRol";
+
+  if (coordinadoras.includes(nombreFacilitador)) {
+    encabezado.textContent = "👤COORDINADORA";
+  } else if (administrador.includes(nombreFacilitador)) {
+    encabezado.textContent = "👤ADMINISTRADOR";
+  } else {
+    const esFemenino = nombresFemeninos.some(nombre => nombreFacilitador.includes(nombre));
+    encabezado.textContent = esFemenino
+      ? "👤FACILITADORA"
+      : "👤FACILITADOR";
+  }
+
+  // Estilo institucional
+  Object.assign(encabezado.style, {
+    marginBottom: "6px",
+    color: "#2A6BD6",
+    textAlign: "center",
+    fontWeight: "bold",
+    fontSize: "1.1em"
+  });
+
+  // Insertar encabezado en el contenedor visual
+  const mensajeSesion = document.getElementById("mensajeSesion");
+  mensajeSesion.insertBefore(encabezado, mensajeSesion.firstChild);
+} else {
+  // Ocultar botón si no está autorizado
+  document.getElementById("btnAdmin").style.display = "none";
+}
+  mostrarSesionActiva();
+
+  // 🧩 Variables protegidas
+  moduloAcceso = document.getElementById("modulo").value;
+  sedeAcceso = document.getElementById("sede").value;
+  facilitadorAcceso = document.getElementById("facilitador").value;
+
+  document.getElementById("formNotas").style.display = "block";
+  document.getElementById("bloqueAsist").style.display = "block";
+
+  // 🧠 Carga de participantes con trazabilidad
+  google.script.run.withSuccessHandler(function(lista) {
+    participantesCargados = lista; // array de objetos {nombre, cedula}
+
+    const sel = document.getElementById("participante");
+    sel.innerHTML = "<option value=''>-- Seleccione un participante --</option>";
+
+    lista.forEach((p, index) => {
+      const option = document.createElement("option");
+      option.value = index;
+      option.textContent = p.nombre;
+      option.setAttribute("data-cedula", p.cedula);
+      sel.appendChild(option);
+    });
+
+    document.getElementById("cedulaMostrada").textContent = "";
+  }).obtenerParticipantes(sedeAcceso);
+
+  // 🔧 Ajuste visual según módulo
+  document.getElementById("bloqueNota3").style.display =
+    moduloAcceso === "TALLER COMPLEMENTARIO <Homilética y Hermenéutica>" ? "none" : "block";
+
+  document.getElementById("bloqueNota4").style.display =
+    moduloAcceso === "MODULO II <Oratoria>" ? "block" : "none";
+
+  document.getElementById("bloqueNota5").style.display =
+    moduloAcceso === "MODULO II <Oratoria>" ? "block" : "none";
+
+  document.getElementById("grupoBotonesNotas").style.display = "none";
+  document.getElementById("bloqueVisualInstitucional").scrollIntoView({ behavior: "smooth", block: "start" });
+
+  actualizarResumen();
+}
+
+
+function normalizarNota(valor) {
+  if (typeof valor !== "string") return null;
+
+  const limpio = valor.trim().replace(",", ".");
+  const numero = parseFloat(limpio);
+
+  return !isNaN(numero) && numero >= 1 && numero <= 20 ? numero : null;
+}
+
+function guardarNotas() {
+  const modulo = document.getElementById("modulo").value;
+  const sede = document.getElementById("sede").value;
+  const facilitador = document.getElementById("facilitador").value;
+
+  // Captura del índice y conversión a nombre real
+  const index = parseInt(document.getElementById("participante").value);
+  const participante = participantesCargados[index]?.nombre || "";
+  const cedula = participantesCargados[index]?.cedula || "";
+
+  // Captura y normalización de notas
+  const nota1 = normalizarNota(document.getElementById("nota1").value);
+  const nota2 = normalizarNota(document.getElementById("nota2").value);
+  const nota3 = normalizarNota(document.getElementById("nota3").value);
+  const nota4 = normalizarNota(document.getElementById("nota4").value);
+  const nota5 = normalizarNota(document.getElementById("nota5").value);
+  const asistencia = normalizarNota(document.getElementById("Asistencia").value);
+
+  const esModulo2 = modulo === "MODULO II <Oratoria>";
+  const esTaller = modulo === "TALLER COMPLEMENTARIO <Homilética y Hermenéutica>";
+
+  // Validaciones protegidas
+  if (nota1 === null || nota2 === null || (!esTaller && nota3 === null)) {
+mostrarModalMensaje(  "⚠️ Notas incompletas",
+  "Completa las notas requeridas con valores válidos entre 1 y 20.",
+  "advertencia");
+
+    return;
+  }
+
+  if (esModulo2 && nota4 === null) {
+    mostrarModalMensaje(
+  "⚠️ Nota obligatoria",
+  "La nota 4 es requerida en el módulo 2.",
+  "advertencia"
+);
+
+    return;
+  }
+
+  if (!modulo || !sede || !facilitador || !participante) {
+mostrarModalMensaje(
+  "⚠️ Datos faltantes",
+  "Faltan datos por completar. Verifica antes de continuar.",
+  "advertencia"
+);
+
+    return;
+  }
+
+  // Construcción del array de notas
+  let notas = [nota1, nota2];
+  if (!esTaller) notas.push(nota3);
+  if (esModulo2) {
+    notas.push(nota4);
+    notas.push(nota5);
+  }
+
+  // Verificación de duplicado
+  participanteSeleccionado = participante;
+
+  google.script.run.withSuccessHandler(function (estado) {
+    if (estado === "duplicado") {
+      document.getElementById("textoDuplicado").innerText =
+        "Este participante ya tiene notas registradas.\n\n¿Deseas modificar las notas?";
+      document.getElementById("modalDuplicado").style.display = "block";
+      return;
+    }
+
+    // Registro limpio
+    google.script.run.withSuccessHandler(function (respuesta) {
+      if (respuesta.includes("⚠️")) {
+        document.getElementById("textoDuplicado").innerText = respuesta;
+        document.getElementById("modalDuplicado").style.display = "block";
+        return;
+      }
+
+      document.getElementById("tituloConfirmacion").innerText = "✅ Registro Exitoso";
+      document.getElementById("textoConfirmacion").innerHTML =
+        `✅ Has registrado las notas de <strong>${participante}</strong> satisfactoriamente.`;
+      document.getElementById("modalConfirmacion").style.display = "block";
+
+      actualizarResumen();
+      limpiarNotas();
+
+      const accion = `Registró notas del participante ${participante}`;
+      google.script.run.registrarBitacora(facilitador, accion, modulo, sede);
+
+    }).registrarNotas(modulo, sede, facilitador, participante, nota1, nota2, nota3, nota4, nota5, asistencia, cedula);
+  }).verificarNotasEnHoja(participante, modulo, sede);
+}
+
+  function limpiarNotas() {
+  document.getElementById("participante").value = "";
+  document.getElementById("cedulaMostrada").textContent = ""; // ← esta línea limpia el campo cédula
+  document.getElementById("nota1").value = "";
+  document.getElementById("nota2").value = "";
+  document.getElementById("nota3").value = "";
+  document.getElementById("nota4").value = "";
+  document.getElementById("nota5").value = "";
+  document.getElementById("Asistencia").value = "";
+
+  // No borrar mensajeNotas aquí
+}
+
+
+function limpiarAcceso() {
+      document.getElementById("modulo").value = "";
+      document.getElementById("sede").value = "";
+      document.getElementById("facilitador").value = "";
+      document.getElementById("clave").value = "";
+     // document.getElementById("nota4").value = "";
+      // No borrar mensajeNotas aquí
+    }
+    function actualizarResumen() {
+      google.script.run.withSuccessHandler(function(contador) {
+        document.getElementById("resumenAvance").textContent =
+          `🎯 Avance: ${contador} registros en ${moduloAcceso} – ${sedeAcceso}`;
+      }).contarNotas(moduloAcceso, sedeAcceso);
+    }
+
+  
+    // 🎯 Navegación con tecla Enter
+    document.addEventListener("DOMContentLoaded", function () {
+      const campos = Array.from(document.querySelectorAll("select, input"));
+
+      campos.forEach((campo, i) => {
+        campo.addEventListener("keydown", function (e) {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            const siguiente = campos[i + 1];
+            if (siguiente) {
+              siguiente.focus();
+            } else {
+              const accesoVisible = document.getElementById("clave").offsetParent !== null;
+            //  const nota3Visible = document.getElementById("nota3")?.offsetParent !== null;
+              const nota5Visible = document.getElementById("nota5")?.offsetParent !== null;
+
+             // const notasVisible = nota3Visible || nota4Visible;
+
+              if (nota5Visible) {
+                guardarNotas();
+              } else if (accesoVisible) {
+                validarAcceso();
+              }
+            }
+          }
+        });
+      });
+    });
+
+
+    
+    let filaParaModificar = null;
+
+    function consultarNotas() {
+  if (document.getElementById("formNotas").style.display !== "block") {
+    return;
+  }
+
+  const modulo = document.getElementById("modulo").value;
+  const sede = document.getElementById("sede").value;
+  const index = parseInt(document.getElementById("participante").value);
+
+  if (!modulo || !sede || isNaN(index) || !participantesCargados[index]) {
+    mostrarModalMensaje(
+  "⚠️ Selección incompleta",
+  "Debes seleccionar módulo, sede y participante válido.",
+  "advertencia"
+);
+
+    return;
+  }
+
+  const participante = participantesCargados[index].nombre;
+
+  google.script.run.withSuccessHandler(function(respuesta) {
+    if (!respuesta) {
+     mostrarModalMensaje(
+  "ℹ️ Sin registros",
+  "No se encontraron notas registradas para este participante.",
+  "info"
+);
+
+      filaParaModificar = null;
+      return;
+    }
+
+    const [n1, n2, n3, n4, n5, asist] = respuesta.notas;
+    filaParaModificar = respuesta.fila;
+
+    document.getElementById("nota1").value = n1;
+    document.getElementById("nota2").value = n2;
+    document.getElementById("nota3").value = n3;
+    document.getElementById("nota4").value = n4;
+    document.getElementById("nota5").value = n5;
+    document.getElementById("Asistencia").value = asist;
+
+    document.getElementById("contenedorIniciar").style.display = "none";
+    document.getElementById("grupoBotonesNotas").style.display = "flex";
+    document.getElementById("grupoAccionNotas").style.display = "none";
+  }).consultarNotasExistente(modulo, sede, participante);
+}
+
+   function modificarNotas() {
+  if (!filaParaModificar) {
+   mostrarModalMensaje(
+  "❌ Sin datos cargados",
+  "No se ha cargado ninguna nota para modificar.",
+  "error"
+);
+
+    return;
+  }
+
+  const nota1 = normalizarNota(document.getElementById("nota1").value);
+  const nota2 = normalizarNota(document.getElementById("nota2").value);
+  const nota3 = normalizarNota(document.getElementById("nota3").value);
+  const nota4 = normalizarNota(document.getElementById("nota4").value);
+  const nota5 = normalizarNota(document.getElementById("nota5").value);
+  const asistencia = normalizarNota(document.getElementById("Asistencia").value);
+
+  const index = document.getElementById("participante").value;
+  const participante = participantesCargados[index]?.nombre?.trim() || "Participante no identificado";
+
+  const notas = [nota1, nota2, nota3, nota4, nota5, asistencia];
+  const notasValidas = notas.filter(n => n !== null);
+
+  if (notasValidas.length < 2) {
+   mostrarModalMensaje(
+  "⚠️ Notas insuficientes",
+  "Debes ingresar al menos dos notas válidas entre 1 y 20. Se aceptan decimales con punto o coma.",
+  "advertencia"
+);
+    return;
+  }
+
+  google.script.run.withSuccessHandler(function(mensaje) {
+    const titulo = mensaje.includes("modificadas")
+      ? "🔄 Modificación Exitosa"
+      : "✅ Registro Exitoso";
+
+    document.getElementById("tituloConfirmacion").innerText = titulo;
+    document.getElementById("textoConfirmacion").innerText = mensaje;
+    document.getElementById("modalConfirmacion").style.display = "block";
+    document.getElementById("grupoBotonesNotas").style.display = "none";
+    document.getElementById("grupoAccionNotas").style.display = "flex";
+    document.getElementById("contenedorIniciar").style.display = "flex";
+
+    filaParaModificar = null;
+    actualizarResumen();
+    limpiarNotas();
+
+    const accion = `Modificó notas del participante ${participante}`;
+    google.script.run.registrarBitacora(facilitador, accion, modulo, sede);
+
+  }).actualizarNotas(filaParaModificar, nota1, nota2, nota3, nota4, nota5, asistencia, participante);
+}
+
+
+   function cerrarModalConfirmacion() {
+    document.getElementById("modalConfirmacion").style.display = "none";
+    limpiarNotas();
+    }
+    function eliminarNotas() {
+  if (document.getElementById("formNotas").style.display !== "block") {
+    alert("⚠️ Primero debes validar tu acceso.");
+    return;
+  }
+
+  const modulo = document.getElementById("modulo").value;
+  const sede = document.getElementById("sede").value;
+  const index = document.getElementById("participante").value;
+  const facilitador = document.getElementById("facilitador").value;
+
+  if (!modulo || !sede || index === "") {
+    alert("⚠️ Debes seleccionar módulo, sede y participante.");
+    return;
+  }
+
+  const nombre = participantesCargados[index]?.nombre?.trim() || "Participante no identificado";
+
+  if (!confirm(`¿Estás seguro de que deseas eliminar las notas de ${nombre}? Esta acción no se puede deshacer.`)) {
+    return;
+  }
+
+  google.script.run.withSuccessHandler(function(mensaje) {
+    document.getElementById("grupoBotonesNotas").style.display = "none";
+    document.getElementById("grupoAccionNotas").style.display = "flex";
+    document.getElementById("contenedorIniciar").style.display = "flex";
+
+    const titulo = mensaje.includes("modificado")
+      ? "🔄 Modificación Exitosa"
+      : mensaje.includes("eliminadas")
+      ? "🗑️ Eliminación Exitosa"
+      : "✅ Registro Exitoso";
+
+    document.getElementById("tituloConfirmacion").innerText = titulo;
+    document.getElementById("textoConfirmacion").innerText = mensaje;
+    document.getElementById("modalConfirmacion").style.display = "block";
+
+    limpiarNotas();
+    actualizarResumen();
+
+    const accion = `Eliminó notas del participante ${nombre}`;
+    google.script.run.registrarBitacora(facilitador, accion, modulo, sede);
+
+  }).eliminarNotasExistente(modulo, sede, nombre);
+}
+    function consultarResumen() {
+    const facilitador = document.getElementById("nombreFacilitador").value.trim();
+
+    google.script.run.withSuccessHandler(function(resumen) {
+    const contenedor = document.getElementById("mensajeModulo");
+    contenedor.innerText = resumen;
+    contenedor.style.display = "block";
+    }).obtenerResumenFacilitador(facilitador);
+
+      }
+  
+  window.addEventListener("DOMContentLoaded", function() {
+  document.getElementById("btnAdmin").addEventListener("click", function() {
+     document.getElementById("tituloNotas").style.display = "none";
+      document.getElementById("tituloAdmin").style.display = "block";
+    // Mostrar panel administrador
+    /*document.getElementById("seccionAdmin").style.display = "block";
+
+    // Ocultar otras secciones
+    document.getElementById("bloqueNotas").style.display = "none";
+   
+    document.getElementById("contenedorGuiaPDF").style.display = "block";
+    document.getElementById("nombreModulo").style.display = "block";
+    document.getElementById("contenedorBotones").style.display = "block";
+    document.getElementById("seccionDescripcion").style.display = "flex";
+    document.getElementById("seccionResumenPorSede").style.display = "none";*/
+    document.getElementById("btnAdmin").style.display = "none";
+
+    document.getElementById("seccionDescripcion").style.display = "none";
+  document.getElementById("contenidoDescripcion").innerHTML = "";
+  document.getElementById("bloqueNotas").style.display = "none";
+  document.getElementById("bloqueBotones").style.display = "block";
+    document.getElementById('contenedorBotones').style.display = 'block';
+ document.getElementById("seccionAdmin").style.display = "block";
+ document.getElementById("mensajeSesion").style.display = "block";
+  document.getElementById("btnDescripcion").style.display = "none";
+
+    // ✅ Validación del nombre del facilitador
+    const nombreFacilitador = document.getElementById("facilitador")?.value.trim() || "Facilitador no identificado";
+
+    const nombresAutorizados = [
+      "Sthefanye Aguiar",
+      "Betzabeth Gutiérrez",
+      "David Ruiz",
+      "Javier Asuaje"
+    ];
+
+    const puedeVerResumen = nombresAutorizados.includes(nombreFacilitador);
+
+    // Mostrar u ocultar el botón según validación
+    document.getElementById("btnResumenPorSede").style.display = puedeVerResumen ? "inline-block" : "none";
+
+    // Cargar sedes y descripción
+    cargarSedes();
+    mostrarBotonDescripcion();
+  });
+});
+
+const administradoresPorSede = {
+  "David Ruiz": ["LA TAPA", "EL MOLINO", "TODAS"], // acceso completo
+  "Javier Asuaje": ["LA TAPA", "EL MOLINO", "TODAS"],
+  "Betzabeth Gutiérrez": ["LA TAPA"],
+  "Sthefanye Aguiar": ["EL MOLINO"]
+};
+
+function cargarSedes() {
+  google.script.run.withSuccessHandler(function(sedesDisponibles) {
+    const select = document.getElementById("selectSede");
+    select.innerHTML = "";
+
+    // Opción inicial
+    const encabezado = document.createElement("option");
+    encabezado.value = "";
+    encabezado.textContent = "-- Seleccione sede --";
+    select.appendChild(encabezado);
+
+    // 🔍 Obtener sedes autorizadas para el facilitador actual
+    const nombreFacilitador = document.getElementById("nombreFacilitador").textContent.trim();
+    const sedesAutorizadas = administradoresPorSede[nombreFacilitador] || [];
+
+    // 🔁 Filtrar y agregar sedes válidas
+    sedesDisponibles.forEach(sede => {
+      if (sedesAutorizadas.includes("TODAS") || sedesAutorizadas.includes(sede)) {
+        const option = document.createElement("option");
+        option.value = sede;
+        option.textContent = sede;
+        select.appendChild(option);
+      }
+    });
+
+    // 🧹 Limpiar tabla y restaurar botón al cambiar sede
+    select.addEventListener("change", function() {
+      const contenedor = document.getElementById("tablaResumenPorSede");
+      const boton = document.getElementById("btnResumenToggle");
+
+      contenedor.innerHTML = "";
+      contenedor.style.display = "none"; // Oculta el resumen si estaba visible
+      boton.textContent = "📊Ver resumen"; // Restaura el texto del botón
+    });
+  }).obtenerSedesDisponibles();
+}
+
+function actualizarCohortesPorSede() {
+  const sede = document.getElementById("selectSede").value;
+
+  if (!sede || sede.trim() === "") {
+    console.warn("⚠️ No se ha seleccionado ninguna sede.");
+    return;
+  }
+
+  google.script.run.withSuccessHandler(function(cohortesDisponibles) {
+    const select = document.getElementById("selectCohort");
+    select.innerHTML = "";
+
+    const encabezado = document.createElement("option");
+    encabezado.value = "";
+    encabezado.textContent = "-- Seleccione cohorte --";
+    encabezado.disabled = true;
+    encabezado.selected = true;
+    select.appendChild(encabezado);
+
+    if (cohortesDisponibles.length === 0) {
+      const advertencia = document.createElement("option");
+      advertencia.textContent = "⚠️ No hay cohortes disponibles";
+      advertencia.disabled = true;
+      advertencia.selected = true;
+      select.appendChild(advertencia);
+      return;
+    }
+
+    cohortesDisponibles.forEach(cohorte => {
+      const option = document.createElement("option");
+      option.value = cohorte;
+      option.textContent = cohorte;
+      select.appendChild(option);
+    });
+
+    // 🧹 Limpieza visual al cambiar cohorte
+    select.addEventListener("change", function() {
+      const contenedor = document.getElementById("tablaResumenPorSede");
+      const boton = document.getElementById("btnResumenToggle");
+
+      contenedor.innerHTML = "";
+      contenedor.style.display = "none";
+      boton.textContent = "📊Ver resumen";
+
+      const cohorte = select.value;
+
+      if (sede && cohorte) {
+        generarTablaResumenPorSede(sede, cohorte);
+        contenedor.style.display = "block";
+      }
+    });
+  }).obtenerCohortesPorSede(sede);
+}
+
+  document.addEventListener("DOMContentLoaded", function() {
+  cargarSedes(); // Esta función debe llenar el select de sedes
+});
+
+
+function mostrarNotasPorSede(sedeSeleccionada) {
+  const hoja = SpreadsheetApp.getActive().getSheetByName("Notas");
+  const datos = hoja.getDataRange().getValues();
+  const encabezado = datos[0];
+  const filas = datos.slice(1);
+
+  const idxSede = encabezado.indexOf("SEDE");
+  const idxParticipante = encabezado.indexOf("PARTICIPANTE");
+  const idxModulo = encabezado.indexOf("MODULO");
+  const idxNota = encabezado.indexOf("NOTA");
+
+  // Validación de encabezados
+  if (idxSede === -1 || idxParticipante === -1 || idxModulo === -1 || idxNota === -1) {
+    return `<div style="color:red;"><strong>⚠️ Error:</strong> Encabezados faltantes en la hoja "Notas".</div>`;
+  }
+
+  const participantes = {};
+  const modulosSet = new Set();
+
+  filas.forEach(fila => {
+    const sede = fila[idxSede];
+    const participante = fila[idxParticipante];
+    const modulo = fila[idxModulo];
+    const nota = fila[idxNota];
+
+    if (sede !== sedeSeleccionada || !participante || !modulo) return;
+    if (typeof nota !== "number" || nota <= 1) return;
+
+    modulosSet.add(modulo);
+
+    if (!participantes[participante]) {
+      participantes[participante] = {};
+    }
+
+    if (!participantes[participante][modulo]) {
+      participantes[participante][modulo] = [];
+    }
+
+    participantes[participante][modulo].push(nota);
+  });
+
+  const modulos = Array.from(modulosSet);
+
+  // Validación: sin datos válidos
+  if (modulos.length === 0 || Object.keys(participantes).length === 0) {
+    return `<div style="color:orange;"><strong>⚠️ No hay datos válidos para la sede seleccionada.</strong></div>`;
+  }
+
+  // Construir tabla HTML
+  let html = `<table border="1" style="border-collapse:collapse; width:100%; text-align:center;">
+    <tr><th>Participante</th>`;
+
+  modulos.forEach(mod => html += `<th>${mod}</th>`);
+  html += `<th>Promedio Total</th></tr>`;
+
+  Object.entries(participantes).forEach(([nombre, modNotas]) => {
+    html += `<tr><td>${nombre}</td>`;
+    let totalNotas = [];
+
+    modulos.forEach(mod => {
+      const notas = modNotas[mod] || [];
+      const promedio = notas.length > 0
+        ? notas.reduce((a, b) => a + b, 0) / notas.length
+        : null;
+
+      html += `<td>${promedio !== null ? promedio.toFixed(2) : "-"}</td>`;
+      if (promedio !== null) totalNotas.push(promedio);
+    });
+
+    const promedioTotal = totalNotas.length > 0
+      ? (totalNotas.reduce((a, b) => a + b, 0) / totalNotas.length).toFixed(2)
+      : "-";
+
+    html += `<td><strong>${promedioTotal}</strong></td></tr>`;
+  });
+
+  html += `</table>`;
+  return html;
+}
+
+function verResumenPorSede() {
+  const contenedor = document.getElementById("tablaResumenPorSede");
+  const boton = document.getElementById("btnResumenToggle");
+  const sede = document.getElementById("selectSede").value;
+  const cohorte = document.getElementById("selectCohort").value; // ← ESTA LÍNEA ES CLAVE
+
+  if (contenedor.style.display === "none") {
+    contenedor.style.display = "block";
+    contenedor.innerHTML = `
+      <div style="text-align: center; padding: 10px; font-weight: bold; color: #555;">
+        ⏳ Cargando resumen sede de <br> <span style="color: #007ACC;">${sede}</span> / cohorte
+        <span style="color: #8A2BE2;">${cohorte}</span>...
+      </div>
+    `;
+
+    google.script.run.withSuccessHandler(function (html) {
+      const contenido = html.trim();
+
+      contenedor.innerHTML = contenido !== ""
+        ? contenido
+        : `
+          <div style="text-align: center; padding: 12px; color: #B22222; font-weight: bold;">
+            ⚠️ No se encontraron datos para la sede y cohorte seleccionados.
+          </div>
+        `;
+    }).generarTablaResumenPorSede(sede, cohorte);
+
+    boton.textContent = "🔽 Ocultar resumen";
+  } else {
+    contenedor.style.display = "none";
+    contenedor.innerHTML = "";
+    boton.textContent = "📊Ver resumen";
+  }
+}
+
+function protegerBotonConAdvertencia(idBoton, funcionAccion, mensaje = "⚠️ La acción ya está en proceso. Por favor, espera la validación institucional.") {
+  const boton = document.getElementById(idBoton);
+  const advertenciaId = `advertencia-${idBoton}`;
+  
+  if (!boton) return;
+
+  // Si ya está bloqueado, mostrar advertencia
+  if (boton.disabled) {
+    let advertencia = document.getElementById(advertenciaId);
+    if (!advertencia) {
+      advertencia = document.createElement("div");
+      advertencia.id = advertenciaId;
+      advertencia.style.color = "darkred";
+      advertencia.style.fontWeight = "bold";
+      advertencia.style.marginTop = "8px";
+      boton.insertAdjacentElement("afterend", advertencia);
+    }
+    advertencia.textContent = mensaje;
+    advertencia.style.display = "block";
+
+    setTimeout(() => {
+      advertencia.style.display = "none";
+    }, 4000);
+    return;
+  }
+
+  // Bloquear el botón y ejecutar la acción
+  boton.disabled = true;
+  funcionAccion();
+}
+
+function mostrarModalMensaje(titulo, texto, tipo = "info") {
+  const colores = {
+    info: ["#FFF", "#007BFF", "#333"],
+    advertencia: ["#FFF3CD", "#856404", "#856404"],
+    error: ["#F8D7DA", "#721C24", "#721C24"],
+    exitoso: ["#D4EDDA", "#155724", "#155724"]
+  };
+
+  const [fondo, borde, textoColor] = colores[tipo] || colores.info;
+
+  const modal = document.getElementById("modalMensaje");
+  const contenido = document.getElementById("contenidoModal");
+  const tituloElem = document.getElementById("tituloModalMensaje");
+  const textoElem = document.getElementById("textoModalMensaje");
+
+  contenido.style.background = fondo;
+  contenido.style.color = textoColor;
+  contenido.style.border = `2px solid ${borde}`;
+
+  tituloElem.textContent = titulo;
+  textoElem.textContent = texto;
+
+  modal.style.display = "flex";
+}
+
+function cerrarModalMensaje() {
+  document.getElementById("modalMensaje").style.display = "none";
+}
+
+function toggleVisor(idCampo) {
+  const campo = document.getElementById(idCampo);
+  campo.type = campo.type === "password" ? "text" : "password";
+}
+  </script>
+    
+
+  <div id="modalBienvenida" style="
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  z-index: 9999;
+
+  justify-content: center;
+  padding-top: 300px; /* espacio visual arriba */
+">
+  <div style="
+    background: #f1f8e9;
+    color: #2e7d32;
+    padding: 24px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    max-width: 400px;
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0 auto; /* centra horizontalmente */
+    max-height: 220px; /* evita que se alargue demasiado */
+    overflow-y: auto; /* scroll interno si el contenido crece */
+  ">
+    <div style="font-size: 48px;">👨🏼‍🏫</div>
+    <div style="font-size: 22px; font-weight: bold;" id="tituloModal"></div>
+    <div style="margin-top: 10px;">Tu acceso ha sido validado. Puedes registrar tus notas.</div>
+    <button onclick="cerrarModal()" style="
+      margin-top: 16px;
+      padding: 8px 16px;
+      background: #388e3c;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    ">Aceptar ✅</button>
+  </div>
+</div>
+  <div id="modalConfirmacion" style="
+  display:none;
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:rgba(0,0,0,0.4);
+  z-index:1000;
+">
+    <div style="
+    background:#fff;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.3);
+    width:90%;
+    max-width:400px;
+    margin:15% auto;
+    text-align:center;
+    font-family:'Segoe UI', sans-serif;
+  ">
+      <h3 id="tituloConfirmacion" style="color:#155724;">✅ Registro Exitoso</h3>
+      <p id="textoConfirmacion" style="margin-top:10px; font-size:18px;"></p>
+      <button onclick="cerrarModalConfirmacion()" style="
+      background-color:#005baa;
+      color:#fff;
+      padding:10px 20px;
+      border:none;
+      border-radius:6px;
+      font-weight:bold;
+      cursor:pointer;
+      margin-top:15px;
+    ">Aceptar</button>
+    </div>
+  </div>
+  <div id="modalConfirmacion" style="
+  display:none;
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:rgba(0,0,0,0.4);
+  z-index:1000;
+">
+    <div style="
+    background:#fff;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.3);
+    width:90%;
+    max-width:400px;
+    margin:15% auto;
+    text-align:center;
+    font-family:'Segoe UI', sans-serif;
+  ">
+      <h3 style="color:#155724;">✅ Modificación Exitosa</h3>
+      <p id="textoConfirmacion" style="margin-top:10px; font-size:18px;"></p>
+      <button onclick="cerrarModalConfirmacion()" style="
+      background-color:#005baa;
+      color:#fff;
+      padding:10px 20px;
+      border:none;
+      border-radius:6px;
+      font-weight:bold;
+      cursor:pointer;
+      margin-top:15px;
+    ">Aceptar</button>
+    </div>
+  </div>
+
+  <div id="modalMensaje" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.4); justify-content:center; align-items:center; z-index:9999;">
+  <div id="contenidoModal" style="background:#FFF; color:#333; padding:20px; border-radius:10px; max-width:400px; text-align:center; box-shadow:0 4px 12px rgba(0,0,0,0.2);">
+    <h3 id="tituloModalMensaje" style="margin-top:0;">Título</h3>
+    <p id="textoModalMensaje">Texto del mensaje.</p>
+    <button onclick="cerrarModalMensaje()" style="margin-top:10px; padding:8px 16px; background:#007BFF; color:white; border:none; border-radius:6px; cursor:pointer;">Aceptar</button>
+  </div>
+</div>
+
+
+<div id="modalClave" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:9999; justify-content:center; align-items:center;">
+  <div style="background:white; padding:20px; border-radius:8px; width:300px; box-shadow:0 4px 12px rgba(0,0,0,0.2); font-family:Arial, sans-serif;">
+    <h3 style="margin-top:0; color:#003366;">🔐 Cambiar contraseña</h3>
+
+    <div id="formClave">
+     <div style="position:relative; margin-bottom:10px;">
+  <label>Contraseña actual:</label>
+  <input type="password" id="claveActual" style="width:100%; padding:6px; padding-right:30px;">
+  <span onclick="toggleVisor('claveActual')" style="
+    position:absolute;
+    right:8px;
+    top:30px;
+    cursor:pointer;
+    font-size:14px;
+    color:#005A9C;
+  ">👁️‍🗨️</span>
+</div>
+
+
+      <div style="position:relative; margin-bottom:10px;">
+  <label>Nueva contraseña:</label>
+  <input type="password" id="nuevaClave" style="width:100%; padding:6px; padding-right:30px;">
+  <span onclick="toggleVisor('nuevaClave')" style="
+    position:absolute;
+    right:8px;
+    top:30px;
+    cursor:pointer;
+    font-size:14px;
+    color:#005A9C;
+  ">👁️‍🗨️</span>
+</div>
+
+
+
+      <div style="text-align:right;">
+        <button onclick="cerrarModalClave()" style="margin-right:10px;">Cancelar</button>
+        <button onclick="confirmarCambioClave()" style="background:#005A9C; color:white; padding:6px 12px; border:none; border-radius:4px;">Confirmar</button>
+      </div>
+    </div>
+
+    <div id="mensajeClave" style="display:none; text-align:center; margin-top:20px;">
+      <div id="textoMensaje" style="background:#D4EDDA; color:#155724; padding:10px; border-radius:6px; font-weight:bold;"></div>
+      <button onclick="cerrarModalClave()" style="margin-top:10px; padding:6px 12px; background:#155724; color:white; border:none; border-radius:4px;">Aceptar</button>
+    </div>
+  </div>
+</div>
+</body>
+
+</html>

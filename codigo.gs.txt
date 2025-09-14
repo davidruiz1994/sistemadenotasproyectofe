@@ -1,0 +1,849 @@
+function doGet(e) {
+  const rol = (e && e.parameter && e.parameter.rol) || 'bienvenida';
+  let htmlOutput;
+
+  switch (rol) {
+    case 'participante':
+      htmlOutput = HtmlService.createHtmlOutputFromFile('pantallaParticipante');
+      break;
+    case 'facilitador':
+      htmlOutput = HtmlService.createHtmlOutputFromFile('pantallaFacilitador');
+      break;
+    default:
+      htmlOutput = HtmlService.createHtmlOutputFromFile('FORMULARIO').setTitle("📖PROYECTO F.E—🖥️Sistema de Gestión de Notas");
+      break;
+  }
+
+  // Agregar metaetiqueta para vista móvil
+htmlOutput.addMetaTag('viewport', 'width=500, initial-scale=0.7');
+
+  return htmlOutput;
+
+  
+}
+
+
+function obtenerUnidadHTML(nombreArchivo) {
+  return HtmlService.createHtmlOutputFromFile(nombreArchivo).getContent();
+}
+
+function validarFacilitador(nombre, clave) {
+  const hoja = SpreadsheetApp.getActive().getSheetByName('Facilitador');
+  const datos = hoja.getDataRange().getValues();
+
+  for (let i = 1; i < datos.length; i++) {
+    const fila = datos[i];
+    const nombreHoja = String(fila[0] ?? "").trim();
+    const claveHoja  = String(fila[1] ?? "").trim();
+
+    if (!nombreHoja || !claveHoja) continue;
+
+    if (
+      nombreHoja === String(nombre).trim() &&
+      claveHoja === String(clave).trim()
+    ) {
+      const genero = String(fila[2] ?? "").trim();
+
+      // Buscar módulo y sede desde hoja Asignaciones
+      const { modulo, sede } = obtenerModuloYSede(nombreHoja);
+
+      // Registrar en bitácora
+      registrarBitacora(nombreHoja, "Inició sesión",modulo, sede);
+
+      return { acceso: true, genero: genero };
+    }
+  }
+  return false;
+}
+
+function obtenerModuloYSede(facilitador) {
+  const hoja = SpreadsheetApp.getActive().getSheetByName("Asignaciones");
+  const datos = hoja.getDataRange().getValues();
+
+  for (let i = 1; i < datos.length; i++) {
+    const sede = String(datos[i][0] ?? "").trim();
+    const modulo = String(datos[i][1] ?? "").trim();
+    const nombreFacilitador = String(datos[i][2] ?? "").trim();
+
+    if (nombreFacilitador === facilitador) {
+      return { modulo, sede };
+    }
+  }
+  return { modulo: "", sede: "" }; // Si no se encuentra
+}
+
+function registrarNotas(modulo, sede, facilitador, participante, n1, n2, n3, n4,n5,asist,cedula) {
+  const hoja = SpreadsheetApp.getActive().getSheetByName("Notas");
+  const datos = hoja.getDataRange().getValues();
+
+  for (let i = 1; i < datos.length; i++) {
+    if (
+      datos[i][1] === modulo &&
+      datos[i][2] === sede &&
+      datos[i][4] === participante
+    ) {
+      return `⚠️ Ya existe registro de ${participante} en ${modulo} – ${sede}`;
+ 
+    }
+  }
+
+const nota5Final = (n5 === "" || n5 == null) ? "" : n5;
+  const fechaHora = Utilities.formatDate(new Date(), "GMT-4", "yyyy-MM-dd HH:mm:ss");
+
+  hoja.appendRow([
+    fechaHora,
+    modulo,
+    sede,
+    facilitador,
+    participante,
+    n1,
+    n2,
+    n3,
+    n4,
+    nota5Final,
+    asist,
+    "",
+    cedula
+  ]);
+
+  return `✅ Registro exitoso para ${participante} en ${modulo} – ${sede}`;
+}
+
+
+function validarCedula(cedula) {
+  const hoja = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Participantes");
+  const datos = hoja.getDataRange().getValues();
+
+  for (let i = 1; i < datos.length; i++) {
+    const cedulaHoja = datos[i][2];
+    if (cedulaHoja && cedulaHoja.toString().trim() === cedula.toString().trim()) {
+      return true; // Ya existe
+    }
+  }
+  return false; // No existe
+}
+
+function normalizarCedula(valor) {
+  return valor ? valor.toString().trim().replace(/\D/g, "") : "";
+}
+
+function verificarCedula(cedula) {
+  try {
+
+    
+    // 🔍 Validación de entrada
+    if (!cedula || (typeof cedula !== "string" && typeof cedula !== "number")) {
+      Logger.log("Entrada inválida: " + cedula);
+      return { estado: "error", mensaje: "Cédula no proporcionada o inválida.", datos: [] };
+    }
+
+    // 🔧 Normalización de cédula recibida
+    const cedulaBuscada = cedula.toString().trim().replace(/\D/g, "");
+
+    // 📄 Acceso a hoja
+    const hoja = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Participantes");
+    if (!hoja) {
+      Logger.log("Hoja 'Participantes' no encontrada.");
+      return { estado: "error", mensaje: "Hoja 'Participantes' no encontrada.", datos: [] };
+    }
+
+    // 📥 Extracción de cédulas desde columna C
+    const rangoCedulas = hoja.getRange("C2:C" + hoja.getLastRow()).getValues();
+
+    // 🔎 Búsqueda fila por fila
+    let filaEncontrada = null;
+
+    for (let i = 0; i < rangoCedulas.length; i++) {
+      const cedulaHoja = rangoCedulas[i][0];
+      const cedulaNormalizada = cedulaHoja ? cedulaHoja.toString().trim().replace(/\D/g, "") : "";
+
+      Logger.log("Fila " + (i + 2) + " → " + cedulaNormalizada);
+
+      if (cedulaNormalizada === cedulaBuscada) {
+        filaEncontrada = i + 2; // porque empieza en C2
+        break;
+      }
+    }
+
+    // 🧾 Auditoría visual
+    Logger.log("Cedula recibida: " + cedula);
+    Logger.log("Cedula normalizada: " + cedulaBuscada);
+    Logger.log("Fila encontrada: " + filaEncontrada);
+
+    // 📌 Resultado
+    if (filaEncontrada) {
+      const datos = hoja.getRange(filaEncontrada, 1, 1, hoja.getLastColumn()).getValues()[0];
+      const retorno = {
+        estado: "registrado",
+        mensaje: "La cédula ya está registrada.",
+        datos
+      };
+      Logger.log("Retorno final: " + JSON.stringify(retorno));
+      return retorno;
+    } else {
+      const retorno = {
+        estado: "nuevo",
+        mensaje: "La cédula no está registrada.",
+        datos: []
+      };
+      Logger.log("Retorno final: " + JSON.stringify(retorno));
+      return retorno;
+    }
+
+  } catch (e) {
+    const retorno = {
+      estado: "error",
+      mensaje: "Error interno: " + e.message,
+      datos: []
+    };
+    Logger.log("Excepción capturada: " + JSON.stringify(retorno));
+    return retorno;
+  }
+}
+function probarVerificacion() {
+  const resultado = verificarCedula("22300344");
+  Logger.log(JSON.stringify(resultado));
+}
+
+function registrarParticipante(nombre, cedula, fecha, sexo, correo, telefono, direccion, iglesia, sede) {
+  try {
+    const hoja = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Participantes");
+    if (!hoja) {
+      return { estado: "error", mensaje: "Hoja 'Participantes' no encontrada." };
+    }
+
+    const cedulaNormalizada = normalizarCedula(cedula);
+    const resultado = verificarCedula(cedulaNormalizada);
+
+    if (resultado.estado === "registrado") {
+      return {
+        estado: "rechazado",
+        mensaje: `La cédula '${cedulaNormalizada}' ya está registrada.`,
+        fila: resultado.datos.length ? resultado.datos[0] : null
+      };
+    }
+
+    hoja.appendRow([
+      nombre,
+      sede,
+      cedulaNormalizada,
+      fecha,
+      sexo,
+      correo,
+      telefono,
+      direccion,
+      iglesia
+    ]);
+
+    return {
+      estado: "registrado",
+      mensaje: "Participante registrado correctamente.",
+      fila: hoja.getLastRow()
+    };
+  } catch (error) {
+    return {
+      estado: "error",
+      mensaje: "Error interno: " + error.message
+    };
+  }
+}
+
+
+
+function obtenerSedes() {
+  const hoja = SpreadsheetApp.getActive().getSheetByName('Asignaciones');
+  const datos = hoja.getDataRange().getValues();
+  const sedes = [...new Set(datos.slice(1).map(fila => fila[0] ?? "").filter(s => s))];
+  return sedes;
+}
+function obtenerModulosPorSede(sede) {
+  const hoja = SpreadsheetApp.getActive().getSheetByName('Asignaciones');
+  const datos = hoja.getDataRange().getValues();
+  const modulos = [];
+
+  for (let i = 1; i < datos.length; i++) {
+    const filaSede = (datos[i][0] ?? "").toString().trim().toLowerCase();
+    const modulo = (datos[i][1] ?? "").toString().trim();
+
+    if (filaSede === sede.toString().trim().toLowerCase() && modulo && !modulos.includes(modulo)) {
+      modulos.push(modulo);
+    }
+  }
+
+  return modulos;
+}
+
+
+function obtenerFacilitadoresPor(modulo, sede) {
+  const hoja = SpreadsheetApp.getActive().getSheetByName('Asignaciones');
+  const datos = hoja.getDataRange().getValues();
+  const lista = [];
+  for (let i = 1; i < datos.length; i++) {
+    if (datos[i][0] === sede && datos[i][1] === modulo) {
+      lista.push(datos[i][2]);
+    }
+  }
+  return lista;
+}
+
+
+function obtenerParticipantes(sede) {
+  const hoja = SpreadsheetApp.getActive().getSheetByName('Participantes');
+  const datos = hoja.getDataRange().getValues();
+  const lista = [];
+
+  for (let i = 1; i < datos.length; i++) {
+    if (datos[i][1] === sede) {
+      lista.push({
+        nombre: datos[i][0],
+        cedula: datos[i][2]
+      });
+    }
+  }
+
+  return lista;
+}
+
+function contarNotas(modulo, sede) {
+  const hoja = SpreadsheetApp.getActive().getSheetByName('Notas');
+  const datos = hoja.getDataRange().getValues();
+  let contador = 0;
+  for (let i = 1; i < datos.length; i++) {
+    if (datos[i][1] === modulo && datos[i][2] === sede) contador++;
+  }
+  return contador;
+}
+function consultarNotasExistente(modulo, sede, participante) {
+  const hoja = SpreadsheetApp.getActive().getSheetByName("Notas");
+  const datos = hoja.getDataRange().getValues();
+
+  for (let i = 1; i < datos.length; i++) {
+    if (
+      datos[i][1] === modulo &&
+      datos[i][2] === sede &&
+      datos[i][4] === participante
+    ) {
+      const fila = i + 1;
+      const notas = [datos[i][5], datos[i][6], datos[i][7], datos[i][8], datos[i][9],datos[i][10]];
+      return { fila, notas };
+    }
+  }
+  
+  return null;
+}
+
+
+
+function verificarNotasEnHoja(participante, modulo, sede) {
+  const hoja = SpreadsheetApp.getActive().getSheetByName("Notas");
+  const ultimaFila = hoja.getLastRow();
+  const datos = hoja.getRange(1, 1, ultimaFila, 10).getValues(); // A–J
+
+  for (let i = 1; i < datos.length; i++) {
+    const fila = datos[i];
+    const mod = fila[1]; // MÓDULO
+    const sed = fila[2]; // SEDE
+    const part = fila[4]; // PARTICIPANTE
+    const notas = fila.slice(5, 10); // NOTAS
+
+    const tieneNotas = notas.some(n => n !== "" && n !== null);
+
+    if (mod === modulo && sed === sede && part === participante && tieneNotas) {
+      return "duplicado";
+    }
+  }
+
+  return "libre";
+}
+
+function actualizarNotas(fila, nota1, nota2, nota3, nota4, nota5,asist, participante) {
+  const hoja = SpreadsheetApp.getActive().getSheetByName("Notas");
+  const fecha = Utilities.formatDate(new Date(), "GMT-4", "yyyy-MM-dd HH:mm:ss");
+
+  const filaCompleta = hoja.getRange(fila, 1, 1, hoja.getLastColumn()).getValues()[0];
+  const modulo = filaCompleta[1];
+  const sede = filaCompleta[2];
+  const facilitador = filaCompleta[3];
+
+  const notasOriginales = filaCompleta.slice(6, 11);
+  const notasNuevas = [nota1, nota2, nota3, nota4, nota5,asist];
+
+  function normalizar(valor) {
+    return valor === null || valor === undefined ? "" : String(valor).trim();
+  }
+
+  let cambios = [];
+  for (let i = 0; i < 5; i++) {
+    const original = normalizar(notasOriginales[i]);
+    const nuevo = normalizar(notasNuevas[i]);
+    if (original !== nuevo) {
+      cambios.push(`N${i + 1} de ${original} a ${nuevo}`);
+    }
+  }
+
+  const accion = cambios.length > 0
+    ? `Modificó notas del participante ${participante}: ${cambios.join(", ")}`
+    : `Modificó notas del participante ${participante} sin cambios visibles`;
+
+  hoja.getRange(fila, 1).setValue(fecha);
+  hoja.getRange(fila, 6).setValue(nota1);
+  hoja.getRange(fila, 7).setValue(nota2);
+  hoja.getRange(fila, 8).setValue(nota3);
+  hoja.getRange(fila, 9).setValue(nota4);
+  hoja.getRange(fila, 10).setValue(nota5);
+  hoja.getRange(fila, 11).setValue(asist);
+
+  registrarBitacora(facilitador, accion, modulo, sede);
+
+  return `✅ Las notas de ${participante} fueron modificadas correctamente.`;
+}
+function eliminarNotasExistente(modulo, sede, participante) {
+  const hoja = SpreadsheetApp.getActive().getSheetByName("Notas");
+  const datos = hoja.getDataRange().getValues();
+
+  for (let i = 1; i < datos.length; i++) {
+    if (
+      datos[i][1] === modulo &&
+      datos[i][2] === sede &&
+      datos[i][4] === participante
+    ) {
+      hoja.deleteRow(i + 1);
+      return `✅ Las notas de ${participante} fueron eliminadas correctamente.`;
+    }
+  }
+  return `⚠️ No se encontraron notas para ${participante}.`;
+}
+
+function obtenerReporteNotas(modulo, sede, cohorte) {
+  const hoja = SpreadsheetApp.getActive().getSheetByName("Notas");
+  const datos = hoja.getDataRange().getValues();
+  const resultado = [];
+
+  for (let i = 1; i < datos.length; i++) {
+    const fila = datos[i];
+
+    // Validación por módulo, sede y cohorte (columna N = índice 13)
+    if (fila[1] === modulo && fila[2] === sede && fila[13] === cohorte) {
+      resultado.push([
+        fila[4],  // participante
+        fila[5],  // nota1
+        fila[6],  // nota2
+        fila[7],  // nota3
+        fila[8],  // nota4
+        fila[9],  // nota5
+        fila[10]  // asistencia
+      ]);
+    }
+  }
+
+  Logger.log(resultado);
+  return resultado;
+}
+
+function getCronograma() {
+  const ss = SpreadsheetApp.getActive();
+  const sh = ss.getSheetByName('Asignaciones');
+  if (!sh) throw new Error('La hoja "Asignaciones" no fue encontrada');
+
+  const datos = sh.getRange(2, 1, sh.getLastRow() - 1, 7).getValues(); // A–G
+
+  return datos.map(r => ({
+    sede: String(r[6] || '').trim(),           // Columna G
+    moduloCorto: String(r[5] || '').trim(),    // Columna F
+    facilitador: String(r[2] || '').trim(),    // Columna C
+    inicio: r[3] instanceof Date 
+      ? Utilities.formatDate(r[3], Session.getScriptTimeZone(), 'dd/MM/yy') 
+      : String(r[3]),
+    fin: r[4] instanceof Date 
+      ? Utilities.formatDate(r[4], Session.getScriptTimeZone(), 'dd/MM/yy') 
+      : String(r[4])
+  }));
+}
+
+function registrarBitacora(facilitador, accion, modulo, sede) {
+  const hoja = SpreadsheetApp.getActive().getSheetByName("Bitacora");
+  const fecha = new Date();
+  const fila = [fecha, facilitador, accion, modulo, sede];
+  hoja.appendRow(fila);
+}
+function obtenerSedesDisponibles() {
+  const hoja = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Notas");
+  const datos = hoja.getDataRange().getValues();
+  const sedes = new Set();
+
+  for (let i = 1; i < datos.length; i++) {
+    sedes.add(datos[i][2]); // columna SEDE
+  }
+
+  return Array.from(sedes);
+}
+
+function obtenerNotasPorSede(sede) {
+  const hoja = SpreadsheetApp.getActive().getSheetByName("Notas");
+  const datos = hoja.getDataRange().getValues();
+  const resultados = [];
+
+  for (let i = 1; i < datos.length; i++) {
+    const fila = datos[i];
+    const modulo = fila[1];       // Columna B: MODULO
+    const sedeActual = fila[2];   // Columna C: SEDE
+    const participante = fila[4]; // Columna E: PARTICIPANTE
+    const notas = fila.slice(5, 10); // Columnas F a J: NOTAS 1 a 5
+
+    if (
+      sedeActual === sede &&
+      participante &&
+      modulo !== "TALLER COMPLEMENTARIO <Homilética y Hermenéutica>"
+    ) {
+      resultados.push([participante, modulo, ...notas]);
+    }
+  }
+
+  return resultados;
+}
+
+
+
+function obtenerPromediosPorParticipante(sede, cohorte) {
+  const hoja = SpreadsheetApp.getActive().getSheetByName("Notas");
+  const datos = hoja.getDataRange().getValues();
+  const resultado = {};
+
+  for (let i = 1; i < datos.length; i++) {
+    const fila = datos[i];
+    const modulo = fila[1];         // Columna B
+    const sedeActual = fila[2];     // Columna C
+    const cohorteActual = fila[13];  // Columna N
+    const participante = fila[4];   // Columna E
+    const notas = fila.slice(5, 10); // Columnas F a J
+    const esTallerComplementario = modulo.startsWith("TALLER COMPLEMENTARIO <Homilética y Hermenéutica>");
+
+    if (
+      sedeActual === sede &&
+      cohorteActual === cohorte &&
+      participante &&
+      !esTallerComplementario
+    ) {
+      const notasValidas = notas.filter(n => typeof n === "number" && n >= 1 && n <= 20);
+      const promedio = notasValidas.length
+        ? parseFloat((notasValidas.reduce((a, b) => a + b, 0) / notasValidas.length).toFixed(2))
+        : null;
+
+      if (!resultado[participante]) {
+        resultado[participante] = [];
+      }
+
+      resultado[participante].push({ modulo, notaFinal: promedio });
+    }
+  }
+
+  return resultado;
+}
+
+function generarTablaResumenPorSede(sede, cohorte) {
+  const datosPorParticipante = obtenerPromediosPorParticipante(sede, cohorte);
+
+  const ordenInstitucional = [
+    "MODULO I <Evangelismo>",
+    "MODULO II <Oratoria>",
+    "MODULO III <Capacitación Evangelística>",
+    "MODULO IV <Capacitación Vocal y Musical>"
+  ];
+
+  const aliasVisual = {
+    "MODULO I <Evangelismo>": "I",
+    "MODULO II <Oratoria>": "II",
+    "MODULO III <Capacitación Evangelística>": "III",
+    "MODULO IV <Capacitación Vocal y Musical>": "IV"
+  };
+
+  const modulosPresentes = new Set();
+  Object.values(datosPorParticipante).forEach(modulos => {
+    modulos.forEach(m => {
+      if (!m.modulo.startsWith("TALLER COMPLEMENTARIO <Homilética y Hermenéutica>")) {
+        modulosPresentes.add(m.modulo.trim());
+      }
+    });
+  });
+
+  const modulos = ordenInstitucional.filter(m => {
+    return Array.from(modulosPresentes).some(mp => normalizar(mp) === normalizar(m));
+  });
+
+  if (modulos.length === 0 || Object.keys(datosPorParticipante).length === 0) {
+    return `<div style="color:orange; padding:10px;"><strong>⚠️ No hay datos válidos para la sede y cohorte seleccionados.</strong></div>`;
+  }
+
+  // 🔽 Construcción de filas con promedio
+  const filas = Object.entries(datosPorParticipante).map(([nombre, modNotas]) => {
+    const fila = { nombre, notas: [], promedio: null };
+
+    let totalNotas = [];
+
+    modulos.forEach(modEsperado => {
+      const entrada = modNotas.find(m => normalizar(m.modulo) === normalizar(modEsperado));
+      const nota = entrada?.notaFinal;
+      fila.notas.push(nota !== undefined && nota !== null ? nota : null);
+      if (nota !== undefined && nota !== null) totalNotas.push(nota);
+    });
+
+    fila.promedio = totalNotas.length > 0
+      ? totalNotas.reduce((a, b) => a + b, 0) / totalNotas.length
+      : null;
+
+    return fila;
+  });
+
+  // 🔽 Ordenamiento por promedio descendente
+  filas.sort((a, b) => {
+    const promA = a.promedio;
+    const promB = b.promedio;
+
+    const valorA = isNaN(promA) || promA === null ? -1 : promA;
+    const valorB = isNaN(promB) || promB === null ? -1 : promB;
+
+    return valorB - valorA;
+  });
+
+  // 🔽 Construcción del HTML
+  let html = `
+<div style="overflow-x:auto; max-width:100%; padding: 10px;">
+  <table style="
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+    font-family: 'Times New Roman', serif;
+    font-size: 12px;
+    text-align: center;
+    border: 1px solid #444;
+    background-color: #f9f9f9;
+  ">
+    <thead style="background-color: #003366; color: white;font-size: 14px;">
+      <tr>
+        <th rowspan="2" style="padding: 8px; border: 1px solid #444; white-space: nowrap;">👨🏻‍🎓Participante</th>
+        <th colspan="${modulos.length}" style="padding: 8px; border: 1px solid #444;">📚MÓDULOS</th>
+        <th rowspan="2" style="padding: 8px; border: 1px solid #444; white-space: nowrap;">Prom.</th>
+        <th rowspan="2" style="padding: 8px; border: 1px solid #444; white-space: nowrap;">Pos.</th>
+      </tr>
+      <tr>`;
+
+  modulos.forEach(mod => {
+    const alias = aliasVisual[mod] || mod;
+    html += `<th style="padding: 6px; border: 1px solid #444; white-space: nowrap;">${alias}</th>`;
+  });
+
+  html += `</tr>
+    </thead>
+    <tbody>`;
+
+  filas.forEach((fila, index) => {
+    html += `<tr><td style="padding: 4px; border: 1px solid #444; white-space: nowrap;">${fila.nombre}</td>`;
+    fila.notas.forEach(nota => {
+      html += `<td style="padding: 4px; border: 1px solid #444; white-space: nowrap;">${nota !== null ? nota.toFixed(2) : "-"}</td>`;
+    });
+
+    // 🔽 Color institucional por promedio
+    const color = fila.promedio !== null
+      ? fila.promedio >= 10 ? "#006400" : "#B22222"
+      : "#444";
+
+    const textoPromedio = fila.promedio !== null ? fila.promedio.toFixed(2) : "-";
+    const posicion = `${index + 1}°`;
+
+    html += `<td style="padding: 4px; border: 1px solid #444; white-space: nowrap; color: ${color};"><strong>${textoPromedio}</strong></td>`;
+    html += `<td style="padding: 4px; border: 1px solid #444; white-space: nowrap;"><strong>${posicion}</strong></td></tr>`;
+  });
+
+  html += `
+    </tbody>
+  </table>
+</div>`;
+
+  return html;
+
+  function normalizar(texto) {
+    return texto.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
+}
+
+function buscarModulosPorCedula(cedula) {
+  const hoja = SpreadsheetApp.getActive().getSheetByName("Notas");
+  const datos = hoja.getDataRange().getValues();
+  const encabezados = datos[0];
+  const modulos = new Set();
+  let nombre = "";
+
+  for (let i = 1; i < datos.length; i++) {
+    const fila = datos[i];
+    const cedulaFila = String(fila[encabezados.indexOf("CEDULA")]).trim();
+    if (cedulaFila === cedula) {
+      modulos.add(fila[encabezados.indexOf("MODULO")]);
+      nombre = fila[encabezados.indexOf("PARTICIPANTE")];
+    }
+  }
+
+  return {
+    nombre,
+    modulos: Array.from(modulos)
+  };
+}
+
+function obtenerNotasPorModulo(cedula, modulo) {
+  Logger.log("🔍 obtenerNotasPorModulo ejecutada con:");
+  Logger.log("Cédula: " + cedula);
+  Logger.log("Módulo: " + modulo);
+
+  const hoja = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Notas");
+  const datos = hoja.getDataRange().getValues();
+  const resultado = [];
+
+  const cedulaNormalizada = cedula.toString().trim().toUpperCase();
+  const modulosClave = [
+    "MODULO I <Evangelismo>",
+    "MODULO II <Oratoria>",
+    "MODULO III <Capacitación Evangelística>",
+    "MODULO IV <Capacitación Vocal y Musical>"
+  ];
+
+  for (let i = 1; i < datos.length; i++) {
+    const fila = datos[i];
+    const cedulaFila = fila[12];       // CÉDULA en columna M
+    const moduloFila = fila[1];        // MÓDULO en columna B
+    const facilitador = fila[3];       // FACILITADOR en columna D
+    const cohorte = fila[13] || "—";   // COHORTE en columna N
+
+    const cedulaMatch = cedulaFila.toString().trim().toUpperCase() === cedulaNormalizada;
+
+    const moduloMatch = modulo === "__TODOS__"
+      ? modulosClave.includes(moduloFila.toString().trim())
+      : moduloFila.toString().trim().toUpperCase() === modulo.toString().trim().toUpperCase();
+
+    if (cedulaMatch && moduloMatch) {
+      const notasValidas = [];
+
+      for (let j = 5; j <= 9; j++) { // NOTA 1 a NOTA 5
+        const nota = fila[j];
+        if (typeof nota === "number" && nota >= 1 && nota <= 20) {
+          notasValidas.push(nota);
+        }
+      }
+
+      if (notasValidas.length > 0) {
+        resultado.push({
+          modulo: moduloFila,
+          notas: notasValidas,
+          facilitador: facilitador || "—",
+          cohorte: cohorte
+        });
+      }
+    }
+  }
+
+  Logger.log("📤 Resultado final:", resultado);
+  return resultado;
+}
+
+function testNotas() {
+  const resultado = obtenerNotasPorModulo("15778843", "MODULO I <Evangelismo>");
+  Logger.log("🧪 Resultado testNotas:", resultado);
+}
+
+function validarYActualizarClave(nombreFacilitador, claveActual, nuevaClave) {
+  const hoja = SpreadsheetApp.getActive().getSheetByName("Facilitador");
+  const datos = hoja.getDataRange().getValues();
+
+  for (let i = 1; i < datos.length; i++) {
+    const nombre = datos[i][0]?.toString().trim();
+    const claveGuardada = datos[i][1]?.toString().trim();
+
+    if (nombre === nombreFacilitador) {
+      if (claveGuardada !== claveActual) {
+        return "❌ La contraseña actual no coincide.";
+      }
+
+      hoja.getRange(i + 1, 2).setValue(nuevaClave);
+      return "✅ Contraseña actualizada correctamente.";
+    }
+  }
+
+  return "⚠️ Facilitador no encontrado en la hoja.";
+}
+
+function obtenerCohorteFrontend(cedula) {
+  const hoja = SpreadsheetApp.getActive().getSheetByName("Notas");
+  const datos = hoja.getDataRange().getValues();
+
+  for (let i = 1; i < datos.length; i++) {
+    if (datos[i][12] === cedula) { // Columna M = índice 12
+      return datos[i][13] || "—"; // Columna N = índice 13
+    }
+  }
+  return "—";
+}
+
+function obtenerCohortesPorSede(sedeSeleccionada) {
+  const hoja = SpreadsheetApp.getActive().getSheetByName("Notas");
+  const datos = hoja.getDataRange().getValues();
+  const cohortesSet = new Set();
+
+  Logger.log("Sede seleccionada: " + sedeSeleccionada);
+
+  for (let i = 1; i < datos.length; i++) {
+    const fila = datos[i];
+    const sede = fila[2];     // Columna C
+    const cohorte = fila[13]; // Columna N
+
+    if (
+      typeof sede === "string" &&
+      typeof cohorte === "string" &&
+      sedeSeleccionada &&
+      sede.trim().toLowerCase().includes(sedeSeleccionada.trim().toLowerCase())
+    ) {
+      cohortesSet.add(cohorte.trim());
+    } else {
+      Logger.log(`Fila ${i + 1} omitida: sede = ${sede}, cohorte = ${cohorte}`);
+    }
+  }
+
+  const resultado = Array.from(cohortesSet).sort();
+  Logger.log("Cohortes encontrados: " + JSON.stringify(resultado));
+  return resultado;
+}
+
+function obtenerCohortesAsignados(sede, modulo, facilitador) {
+  const hoja = SpreadsheetApp.getActive().getSheetByName("Asignaciones");
+  const datos = hoja.getDataRange().getValues();
+
+  const cohortes = [];
+
+  for (let i = 1; i < datos.length; i++) {
+    const fila = datos[i];
+    const sedeFila = fila[0]?.toString().trim();
+    const moduloFila = fila[1]?.toString().trim();
+    const facilitadorFila = fila[2]?.toString().trim();
+    const cohorteCelda = fila[7]?.toString().trim(); // columna 8
+
+    const coincideSede = sedeFila === sede;
+    const coincideModulo = moduloFila === modulo;
+    const coincideFacilitador = facilitadorFila === facilitador;
+
+    if (coincideSede && coincideModulo && coincideFacilitador && cohorteCelda) {
+      // 🔍 Divide la celda en múltiples cohortes
+      const cohortesSeparados = cohorteCelda.split(";").map(c => c.trim());
+
+      // 🔁 Agrega cada cohorte individualmente
+      cohortes.push(...cohortesSeparados);
+    }
+  }
+
+  // ✅ Elimina duplicados
+  const cohortesUnicos = [...new Set(cohortes)];
+  return cohortesUnicos;
+}
+
+function probarCohortes() {
+  const cohortes = obtenerCohortes();
+  Logger.log(cohortes);
+  return cohortes;
+}
